@@ -1,5 +1,7 @@
 # R4875G1 Triple Rectifier Mount
 
+![The assembled mount from the front: front, middle and back holder, the rear plate with the gland threads and the WAGO shelves, and the fan adapters below](docs/images/assembly-front.png)
+
 Mechanical mount for three Huawei R4875G1 rectifier modules used by the 3-phase charger project. The modules stand side by side and are held by three frames, a rear plate carries the cable glands, three fan adapters close the bottom and a perforated aluminium sheet covers the top:
 
 * **Front holder**: takes the front panel in a recess and has the grooves for the locking and release nubs of the module latch.
@@ -14,6 +16,8 @@ The design is `r4875g1-3phase-charger.sc` (SolidCraft). It is fully parametric: 
 > **Work in Progress**
 >
 > Not yet included: cable routing and the mounting of the assembly to a base or enclosure. Dimensions may still change.
+
+![The mount from behind and below: the rear plate with six PG11 and one PG21 thread, and the three fan adapters with their fan pockets, air ducts and counterbored screw holes](docs/images/assembly-rear-bottom.png)
 
 ## Coordinate System
 
@@ -144,6 +148,7 @@ The openings are 41.2 × 105.5 mm. The upstream model uses 41.4 × 105.8 mm for 
 | `r4875g1-3phase-charger.sc` | SolidCraft design |
 | `export/r4875g1-3phase-charger.step` | STEP export of all seven parts, for CAD exchange |
 | `export/FrontHolder.3mf`, `export/MiddleHolder.3mf`, `export/BackHolder.3mf`, `export/RearPlate.3mf`, `export/FanAdapterFront.3mf`, `export/FanAdapterMiddle.3mf`, `export/FanAdapterBack.3mf` | Bambu Studio print projects, see [Printing](#printing) |
+| `docs/images/assembly-front.png`, `docs/images/assembly-rear-bottom.png` | renders of the assembly from SolidCraft |
 | `tools/make_bambu_projects.py` | builds the print projects from the print-face STLs in `build/` |
 
 ## Printing
