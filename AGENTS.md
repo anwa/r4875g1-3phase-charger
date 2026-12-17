@@ -16,7 +16,8 @@ Mechanical mount for three Huawei R4875G1 rectifier modules standing side by sid
 ## Model Conventions
 
 - X runs across the modules, Y is the insertion direction (the front face of the front holder is Y = 0, the modules slide in towards +Y), Z is up.
-- Every part is one body: `FrontHolder`, `MiddleHolder`, `BackHolder`, `RearPlate`. Its features carry the part's name (the holder name, or `RearPlate`) as prefix.
+- Every part is one body: `FrontHolder`, `MiddleHolder`, `BackHolder`, `RearPlate`, `FanAdapterFront`, `FanAdapterMiddle`, `FanAdapterBack`. Its features carry the part's name (the holder name, `RearPlate` or the adapter name) as prefix; the sheet recess `SheetRecess` cuts all four upper parts in one feature.
+- Z positions inside the parts start at `FrameBottom`, X positions at `FrameWidth`; never use `FrameWidth` for a height.
 - All four parts keep the same gap `HolderGap`; the rear plate follows the back holder through `RearPlateY`.
 - Openings are built once and repeated with a rectangular pattern over `PsuCount` at `PsuPitch`.
 - The entry chamfers pick their edges by point; they cover the three openings of the current design. When `PsuCount` changes, re-pick the chamfer edges.

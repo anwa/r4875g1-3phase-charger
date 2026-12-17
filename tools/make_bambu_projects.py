@@ -1,4 +1,4 @@
-"""Build Bambu Studio project files (.3mf) for the three holders and the rear plate.
+"""Build Bambu Studio project files (.3mf) for the three holders, the rear plate and the three fan adapters.
 
 Input: binary STLs in `build/`, exported from the design laid on their print
 faces (`file.export` with `lay_on_print_faces: true`).
@@ -20,7 +20,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PARTS = ["FrontHolder", "MiddleHolder", "BackHolder", "RearPlate"]
+PARTS = ["FrontHolder", "MiddleHolder", "BackHolder", "RearPlate", "FanAdapterFront", "FanAdapterMiddle", "FanAdapterBack"]
 BED_CENTRE = (128.0, 128.0)
 
 ROOT = Path(__file__).resolve().parent.parent

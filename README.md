@@ -1,17 +1,19 @@
 # R4875G1 Triple Rectifier Mount
 
-Mechanical mount for three Huawei R4875G1 rectifier modules used by the 3-phase charger project. The modules stand side by side and are held by three frames, and a rear plate carries the cable glands:
+Mechanical mount for three Huawei R4875G1 rectifier modules used by the 3-phase charger project. The modules stand side by side and are held by three frames, a rear plate carries the cable glands, three fan adapters close the bottom and a perforated aluminium sheet covers the top:
 
 * **Front holder**: takes the front panel in a recess and has the grooves for the locking and release nubs of the module latch.
 * **Middle holder**: supports the module body halfway along its length.
 * **Back holder**: takes the end of the module body and the rear card-edge connector with its flange, screw holes and pin holes.
 * **Rear plate**: closes the wiring space behind the back holder. It has the outline and depth of the holders, one opening across all modules without the webs, and a closed 10 mm back wall with modelled threads for six PG11 cable glands and one PG21 gland for the mains cable. Snap-in spring shelves at the bottom of its back wall hold the WAGO 221 lever nuts that distribute the mains supply.
+* **Fan adapters**: three 12 mm plates under the four parts, each carrying an ARCTIC S12038-8K fan (120 × 120 × 38 mm) below one of the gaps between the parts. They meet in the middle of the middle and the back holder (front 146.5 mm, middle 129 mm, back 146.5 mm long), so together they end flush with the front holder and the rear plate. Each is screwed into two parts.
+* **Sheet recess**: the tops of the four parts are lowered by the sheet thickness inside a 5 mm rim, so a perforated aluminium sheet of 143.6 × 412 mm lies flush in them.
 
 The design is `r4875g1-3phase-charger.sc` (SolidCraft). It is fully parametric: every size and position follows the parameters below.
 
 > **Work in Progress**
 >
-> Not yet included: fan mounts, cable routing, and the mounting of the holders to a base or enclosure. Dimensions may still change.
+> Not yet included: cable routing and the mounting of the assembly to a base or enclosure. Dimensions may still change.
 
 ## Coordinate System
 
@@ -21,7 +23,7 @@ The design is `r4875g1-3phase-charger.sc` (SolidCraft). It is fully parametric: 
 | Y | insertion direction: the front face of the front holder is Y = 0, the modules slide in towards +Y |
 | Z | up, the modules stand on their long edge |
 
-The parts sit at their assembled positions, with the same gap of 94 mm (`HolderGap`) between each pair: front holder Y 0–35, middle holder Y 129–164, back holder Y 258–293, rear plate Y 387–422. The rear plate opens towards the back holder; its back wall is at Y 412–422.
+The parts sit at their assembled positions, with the same gap of 94 mm (`HolderGap`) between each pair: front holder Y 0–35, middle holder Y 129–164, back holder Y 258–293, rear plate Y 387–422. The rear plate opens towards the back holder; its back wall is at Y 412–422. The parts are 129.5 mm high (Z 0–129.5); the fan adapters lie below them at Z −12–0, front Y 0–146.5, middle 146.5–275.5, back 275.5–422.
 
 ## Parameters
 
@@ -34,8 +36,9 @@ The parts sit at their assembled positions, with the same gap of 94 mm (`HolderG
 | `RailNotchLeft` / `RailNotchRight` | 2 / 2.1 mm | depth of the rail notches on the left / right side |
 | `PsuGap` | 10 mm | web between neighbouring openings |
 | `PsuPitch` | `PsuWidth + PsuGap` | distance between neighbouring openings |
-| `FrameWidth` | 5 mm | frame around the openings |
-| `HolderWidth` / `HolderHeight` | derived | overall holder size: 153.6 × 115.5 mm |
+| `FrameWidth` | 5 mm | side frames left and right of the openings |
+| `FrameBottom` / `FrameTop` | derived | bottom and top frame: `InsertHoleDepth + InsertFloor` (11 mm) and `SheetThickness + InsertHoleDepth + InsertFloor` (13 mm), thick enough for the threaded inserts |
+| `HolderWidth` / `HolderHeight` | derived | overall holder size: 153.6 × 129.5 mm |
 | `FrontHolderDepth`, `MiddleHolderDepth`, `BackHolderDepth` | 35 mm | holder thickness (Y) |
 | `EntryChamfer` | 1 mm | lead-in chamfer on the insertion side |
 | `FrontPanelWidth` / `FrontPanelHeight` | 42.6 / 107.5 mm | recess for the module front panel |
@@ -56,7 +59,7 @@ The parts sit at their assembled positions, with the same gap of 94 mm (`HolderG
 | `RearPlateY` | derived | open face of the rear plate, one `HolderGap` behind the back holder: 387 mm |
 | `RearPlateDepth` | 35 mm | rear plate thickness (Y) |
 | `RearWallThickness` | 10 mm | closed back wall that carries the gland threads |
-| `GlandTopDistance` / `GlandRowPitch` | 20 / 32 mm | upper PG11 row below the top of the rear plate, and the distance down to the lower row |
+| `GlandTopDistance` / `GlandRowPitch` | `FrameTop + 15 mm` / 32 mm | upper PG11 row below the top of the rear plate (28 mm), and the distance down to the lower row; it follows the top frame so the glands stay level with the DC tabs |
 | `GlandEdgeDistance` | 23 mm | right PG11 column (seen from the front, +X) from the right edge of the rear plate |
 | `MainsGlandX` / `MainsGlandZ` | derived | PG21 mains gland centre: halfway between the right and the middle DC gland columns (105 mm), and halfway between the lower DC gland threads and the top of the lever nuts (36.8 mm) |
 | `Pg11ThreadDiameter` | 18.6 mm | major diameter of the Pg 11 thread (DIN 40430), used to place the mains gland |
@@ -68,11 +71,34 @@ The parts sit at their assembled positions, with the same gap of 94 mm (`HolderG
 | `LeverNutSpringGap` / `LeverNutSpringSlotDepth` | 3 / 4.8 mm | free space below the shelves, and the slot under them into the back wall that lengthens the spring |
 | `LeverNutBeadRadius` / `LeverNutBeadOffset` | 1.5 / 1.2 mm | snap bead at the shelf tip, and its centre's distance in front of the lever nut |
 | `LeverNutGap` | 3 mm | gap between neighbouring shelves |
+| `InsertHoleDiameter` / `InsertHoleDepth` / `InsertFloor` | 5.4 / 9.5 / 1.5 mm | holes for the ruthex RX-M4x8.1 threaded inserts (ruthex: 5.6 mm, at least 9.1 mm deep; 5.4 mm is the drill used), and the material left below a blind hole |
+| `SheetThickness` / `SheetRim` | 2 / 5 mm | depth of the sheet recess in the tops, and the rim around it at the outer edges |
+| `SheetScrewEdge` | 7 mm | sheet screws from the long sheet edges |
+| `FanSize` / `FanHolePitch` / `FanOpeningDiameter` | 120 / 105 / 115 mm | fan frame size and hole pitch (ARCTIC spec sheet), and the air opening of the adapters (assumed) |
+| `AdapterThickness` | 12 mm | thickness of the fan adapters |
+| `AdapterScrewX` | derived | adapter screws from the side edges, centred in the strip beside the fan: 8.4 mm |
+| `AdapterScrewLength` / `ScrewEngagement` | 16 / 8 mm | M4 screw length for the adapters, and how far it reaches into the insert |
+| `WasherDiameter` / `WasherThickness` / `HeadGap` | 9 / 0.85 / 0.5 mm | washer under the adapter screws, and the room around it in the counterbore |
+| `AdapterCounterboreDepth` | derived | `AdapterThickness - (AdapterScrewLength - WasherThickness - ScrewEngagement)`: 4.85 mm, room for head (3.9 mm) and washer |
+| `AdapterSplitFront` / `AdapterSplitBack` | derived | joints between the adapters, in the middle of the middle and the back holder: 146.5 / 275.5 mm |
+| `FanFrontY` / `FanMiddleY` / `FanBackY` | derived | fan centres in the middle of the three gaps: 82 / 211 / 340 mm |
 | `LeverNutPocket5`, `LeverNutPocket3`, `LeverNutPocket2`, `LeverNutPocketHeight`, `LeverNutRowRight`, `LeverNutRowWidth`, `LeverNutRowLeft`, `LeverNutWallY`, `LeverNutBeadY`, `LeverNutShelfTop`, `LeverNutXL2`, `LeverNutXL3`, `LeverNutXN`, `LeverNutXPE` | derived | pocket sizes and the positions of the shelves, beads and pockets |
 
-The module connector stands at the +X side of each opening with its two DC tabs at the top and the AC tabs at the bottom. The PG11 glands for the 25 mm² DC cables therefore sit in the upper half, so the stiff cables leave the connectors as straight as possible: `PsuCount` columns at the module pitch `PsuPitch`, the right one `GlandEdgeDistance` from the right edge (seen from the front), in two rows (X 130.6, 79.4 and 28.2 mm at Z 95.5 and 63.5 mm). The columns are deliberately not symmetric to the plate. The PG21 mains gland sits between the right and the middle DC gland columns, halfway between the lower DC glands and the lever nuts (X 105, Z 36.8 mm). The threads are modelled Pg 11 and Pg 21 threads (DIN 40430) cut into the back wall, so the glands screw straight into the print without a lock nut. PG21 takes the H07RN-F 5G2.5 mains cable (about 15–17 mm outside diameter) with a gland of 13–18 mm clamping range; check the clamping range of the gland actually used. The PG11 glands clamp the 25 mm² DC cables of 6.7 mm outside diameter. The layout leaves room for glands with SW 22 (PG11) and SW 33 (PG21).
+The module connector stands at the +X side of each opening with its two DC tabs at the top and the AC tabs at the bottom. The PG11 glands for the 25 mm² DC cables therefore sit in the upper half, so the stiff cables leave the connectors as straight as possible: `PsuCount` columns at the module pitch `PsuPitch`, the right one `GlandEdgeDistance` from the right edge (seen from the front), in two rows (X 130.6, 79.4 and 28.2 mm at Z 101.5 and 69.5 mm). The columns are deliberately not symmetric to the plate. The PG21 mains gland sits between the right and the middle DC gland columns, halfway between the lower DC glands and the lever nuts (X 105, Z 42.8 mm). The threads are modelled Pg 11 and Pg 21 threads (DIN 40430) cut into the back wall, so the glands screw straight into the print without a lock nut. PG21 takes the H07RN-F 5G2.5 mains cable (about 15–17 mm outside diameter) with a gland of 13–18 mm clamping range; check the clamping range of the gland actually used. The PG11 glands clamp the 25 mm² DC cables of 6.7 mm outside diameter. The layout leaves room for glands with SW 22 (PG11) and SW 33 (PG21).
 
-The mains supply is distributed on WAGO 221 lever nuts: L1 on a 221-413, L2 and L3 on a 221-412 each, N and PE on a 221-415 each (sizes from the WAGO datasheets). They sit in one row at the bottom of the back wall, centred in the rear plate, from left to right (seen from the front) L1, L2, L3, N, PE (from X 18.55, 40.25, 56.25, 72.25 and 105.15 mm), each with its levers up and its wire entries towards the modules. The holding principle is taken from the user's reference holder `Wagoklemme_221_Halter_v8`: each lever nut lies on its own 3 mm spring shelf that sticks out of the back wall, its back end in a 3.3 mm pocket in the wall, and a 1.5 mm round bead at the shelf tip snaps over its front end. A gap below each shelf and a slot under it into the back wall let the shelf flex; 3 mm gaps between the shelves let each flex on its own. The pockets are 0.1 mm narrower and 0.2 mm lower than the lever nuts, as in the reference holder. If they sit too tight or too loose, change `LeverNutWidthFit`, `LeverNutHeightFit` or `LeverNutBeadOffset`.
+The mains supply is distributed on WAGO 221 lever nuts: L1 on a 221-413, L2 and L3 on a 221-412 each, N and PE on a 221-415 each (sizes from the WAGO datasheets). They sit in one row at the bottom of the back wall, centred in the rear plate, from left to right (seen from the front) L1, L2, L3, N, PE (from X 18.55, 40.25, 56.25, 72.25 and 105.15 mm, on shelves at Z 17 mm), each with its levers up and its wire entries towards the modules. The holding principle is taken from the user's reference holder `Wagoklemme_221_Halter_v8`: each lever nut lies on its own 3 mm spring shelf that sticks out of the back wall, its back end in a 3.3 mm pocket in the wall, and a 1.5 mm round bead at the shelf tip snaps over its front end. A gap below each shelf and a slot under it into the back wall let the shelf flex; 3 mm gaps between the shelves let each flex on its own. The pockets are 0.1 mm narrower and 0.2 mm lower than the lever nuts, as in the reference holder. If they sit too tight or too loose, change `LeverNutWidthFit`, `LeverNutHeightFit` or `LeverNutBeadOffset`.
+
+### Fans, Adapters and Sheet
+
+All screws are M4 cap screws (head 6.4 × 3.9 mm) in ruthex RX-M4x8.1 threaded inserts. The top and bottom frames of the four parts are thick enough for the inserts, so the openings, the rails and everything above them sit 6 mm higher than in v0.5.
+
+| Joint | Inserts | Screw |
+|---|---|---|
+| Fan adapter to the parts | 12 in the bottoms of the parts: front holder and rear plate 2 each, middle and back holder 4 each (2 for each adapter), at `AdapterScrewX` from the side edges | M4x16 with washer 9 × 0.85 mm from below, head in a Ø 10 × 4.85 mm counterbore, 8 mm into the insert |
+| Fan to the adapter | 4 per adapter, from below at the fan hole pitch of 105 mm | M4x10 or M4x12 through the fan flange; the hole is 9.5 mm deep |
+| Sheet to the parts | 3 per part in the floor of the sheet recess, at 12, 76.8 and 141.6 mm, in the middle of each part's depth | M4x8 or M4x10 through the 1.5–2 mm sheet |
+
+The adapter screws lie beside the fans, so they stay reachable with the fans mounted. The fan flange thickness is not in the ARCTIC spec sheet; with a flange of at least 2.5 mm, an M4x12 stays within the 9.5 mm hole. A 1.5 mm sheet lies 0.5 mm below the rim.
 
 The entry chamfers pick their edges by point and cover three openings. After a change of `PsuCount`, the chamfer edges have to be picked again.
 
@@ -80,12 +106,15 @@ The entry chamfers pick their edges by point and cover three openings. After a c
 
 | Body | Volume |
 |---|---|
-| `FrontHolder` | 162 623.96 mm³ |
-| `MiddleHolder` | 167 707.10 mm³ |
-| `BackHolder` | 208 314.17 mm³ |
-| `RearPlate` | 222 285.87 mm³ |
+| `FrontHolder` | 228 184.11 mm³ |
+| `MiddleHolder` | 231 396.10 mm³ |
+| `BackHolder` | 272 003.17 mm³ |
+| `RearPlate` | 287 846.02 mm³ |
+| `FanAdapterFront` | 142 537.29 mm³ |
+| `FanAdapterMiddle` | 110 281.29 mm³ |
+| `FanAdapterBack` | 142 537.29 mm³ |
 
-The three holders match the FreeCAD design `3xR48xx_Gehäuse.FCStd` the model was rebuilt from; it is no longer in the repository but remains in its Git history. The back holder is 0.42 mm³ smaller because the 0.1 mm edge fillets of the FreeCAD design are left out.
+Up to v0.4.0 the three holders matched the FreeCAD design `3xR48xx_Gehäuse.FCStd` the model was rebuilt from (it is no longer in the repository but remains in its Git history). Since v0.6.0 they differ from it by the thicker top and bottom frames, the sheet recess and the insert holes.
 
 ## Clearance
 
@@ -96,28 +125,31 @@ The openings are 41.2 × 105.5 mm. The upstream model uses 41.4 × 105.8 mm for 
 | File | Content |
 |---|---|
 | `r4875g1-3phase-charger.sc` | SolidCraft design |
-| `export/r4875g1-3phase-charger.step` | STEP export of the three holders and the rear plate, for CAD exchange |
-| `export/FrontHolder.3mf`, `export/MiddleHolder.3mf`, `export/BackHolder.3mf`, `export/RearPlate.3mf` | Bambu Studio print projects, see [Printing](#printing) |
+| `export/r4875g1-3phase-charger.step` | STEP export of all seven parts, for CAD exchange |
+| `export/FrontHolder.3mf`, `export/MiddleHolder.3mf`, `export/BackHolder.3mf`, `export/RearPlate.3mf`, `export/FanAdapterFront.3mf`, `export/FanAdapterMiddle.3mf`, `export/FanAdapterBack.3mf` | Bambu Studio print projects, see [Printing](#printing) |
 | `tools/make_bambu_projects.py` | builds the print projects from the print-face STLs in `build/` |
 
 ## Printing
 
 Each part has its own Bambu Studio project in `export/`: laid on its print face, centred on the plate, with the Bambu Lab P1S 0.4 nozzle printer, the 0.20mm Standard process and Bambu PLA Basic. Bambu Studio opens them as projects, settings included; change the filament or the plate type there as needed.
 
-Every holder lies on its rear face (+Y), so the front panel recess, the module pocket and the connector flange recess open upwards. The rear plate lies on the outer face of its back wall, so its cavity opens upwards, the gland threads stand vertical and the lever nut shelves stand upright, as the reference holder prints its spring walls. All four slice without support. For the rear plate Bambu Studio warns about a floating cantilever; the steepest overhangs are the lower quarters of the 1.5 mm snap beads, as in the reference holder.
+Every holder lies on its rear face (+Y), so the front panel recess, the module pocket and the connector flange recess open upwards. The rear plate lies on the outer face of its back wall, so its cavity opens upwards, the gland threads stand vertical and the lever nut shelves stand upright, as the reference holder prints its spring walls. The insert holes of the holders and the rear plate run horizontally in this position. The fan adapters lie on their top face (the side towards the parts), so the counterbores and the fan insert holes open upwards. All seven slice without support and without warnings.
 
 | Project | Print time | Filament |
 |---|---|---|
-| `FrontHolder.3mf` | about 1.9 h | about 83 g |
-| `MiddleHolder.3mf` | about 1.8 h | about 82 g |
-| `BackHolder.3mf` | about 2.1 h | about 95 g |
-| `RearPlate.3mf` | about 2.8 h | about 108 g |
+| `FrontHolder.3mf` | about 2.3 h | about 102 g |
+| `MiddleHolder.3mf` | about 2.2 h | about 101 g |
+| `BackHolder.3mf` | about 2.5 h | about 113 g |
+| `RearPlate.3mf` | about 2.7 h | about 127 g |
+| `FanAdapterFront.3mf` | about 1.2 h | about 59 g |
+| `FanAdapterMiddle.3mf` | about 1.1 h | about 49 g |
+| `FanAdapterBack.3mf` | about 1.2 h | about 59 g |
 
 The times and weights are slicer estimates with PLA Basic.
 
 ### Rebuilding the print projects
 
-1. In SolidCraft, export each body as binary STL to `build/<Part>.stl` with `lay_on_print_faces: true` (`file.export_stl`). The print faces are not kept in the saved design, so mark them first with `body.print_face` on the rear face, in the left frame: `FrontHolder` at (2.5, `FrontHolderDepth`, `HolderHeight` / 2), `MiddleHolder` at (2.5, `MiddleHolderY + MiddleHolderDepth`, `HolderHeight` / 2), `BackHolder` at (2.5, `BackHolderY + BackHolderDepth`, `HolderHeight` / 2), `RearPlate` on the outer face of its back wall at (2.5, `RearPlateY + RearPlateDepth`, `HolderHeight` / 2); with the defaults these are Y = 35, 164, 293 and 422 mm at Z = 57.75 mm. Export `RearPlate` with `quality: "fine"` for the threads.
+1. In SolidCraft, export each body as binary STL to `build/<Part>.stl` with `lay_on_print_faces: true` (`file.export_stl`). The print faces are not kept in the saved design, so mark them first with `body.print_face` on the rear face, in the left frame: `FrontHolder` at (2.5, `FrontHolderDepth`, `HolderHeight` / 2), `MiddleHolder` at (2.5, `MiddleHolderY + MiddleHolderDepth`, `HolderHeight` / 2), `BackHolder` at (2.5, `BackHolderY + BackHolderDepth`, `HolderHeight` / 2), `RearPlate` on the outer face of its back wall at (2.5, `RearPlateY + RearPlateDepth`, `HolderHeight` / 2); with the defaults these are Y = 35, 164, 293 and 422 mm at Z = 64.75 mm. The fan adapters lie on their top face: `FanAdapterFront` at (2, 2, 0), `FanAdapterMiddle` at (2, `AdapterSplitFront` + 2, 0), `FanAdapterBack` at (2, `AdapterSplitBack` + 2, 0). The point goes in the field `point`; a call without it clears the print face. Export `RearPlate` with `quality: "fine"` for the threads.
 2. Run `python tools/make_bambu_projects.py`. It centres each part on the plate and has the Bambu Studio command line write `export/<Part>.3mf`. It needs Bambu Studio in `C:\Program Files\Bambu Studio` (or the folder in `BAMBU_STUDIO`); it merges the system profiles' `inherits` chains first, because the command line does not.
 
 ## Inspiration and Dimensions
