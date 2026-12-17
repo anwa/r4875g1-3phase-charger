@@ -1,16 +1,17 @@
 # R4875G1 Triple Rectifier Mount
 
-Mechanical mount for three Huawei R4875G1 rectifier modules used by the 3-phase charger project. The modules stand side by side and are held by three frames:
+Mechanical mount for three Huawei R4875G1 rectifier modules used by the 3-phase charger project. The modules stand side by side and are held by three frames, and a rear plate carries the cable glands:
 
 * **Front holder**: takes the front panel in a recess and has the grooves for the locking and release nubs of the module latch.
 * **Middle holder**: supports the module body halfway along its length.
 * **Back holder**: takes the end of the module body and the rear card-edge connector with its flange, screw holes and pin holes.
+* **Rear plate**: closes the wiring space behind the back holder. It has the outline and depth of the holders, one opening across all modules without the webs, and a closed 10 mm back wall with modelled threads for six PG11 cable glands and one PG21 gland for the mains cable.
 
 The design is `r4875g1-3phase-charger.sc` (SolidCraft). It is fully parametric: every size and position follows the parameters below.
 
 > **Work in Progress**
 >
-> Not yet included: the rear connection and wiring compartment, fan mounts, cable routing, and the mounting of the holders to a base or enclosure. Dimensions may still change.
+> Not yet included: fan mounts, cable routing, and the mounting of the holders to a base or enclosure. Dimensions may still change.
 
 ## Coordinate System
 
@@ -20,7 +21,7 @@ The design is `r4875g1-3phase-charger.sc` (SolidCraft). It is fully parametric: 
 | Y | insertion direction: the front face of the front holder is Y = 0, the modules slide in towards +Y |
 | Z | up, the modules stand on their long edge |
 
-The holders sit at their assembled positions: front holder Y 0–35, middle holder Y 129–164, back holder Y 258–293.
+The parts sit at their assembled positions, with the same gap of 94 mm (`HolderGap`) between each pair: front holder Y 0–35, middle holder Y 129–164, back holder Y 258–293, rear plate Y 387–422. The rear plate opens towards the back holder; its back wall is at Y 412–422.
 
 ## Parameters
 
@@ -51,6 +52,14 @@ The holders sit at their assembled positions: front holder Y 0–35, middle hold
 | `ConnectorHoleEdgeDistance` | 4 mm | distance of the connector holes from the connector opening |
 | `ConnectorScrewDiameter` / `ConnectorScrewInset` | 3.9 / 5.15 mm | connector screw through holes, from the right opening edge |
 | `ConnectorPinDiameter` / `ConnectorPinInset` / `ConnectorPinDepth` | 2.6 / 11.7 / 3 mm | connector pin holes below the recess floor |
+| `HolderGap` | derived | gap between neighbouring parts, the same for all four, taken from the gap between front and middle holder: 94 mm |
+| `RearPlateY` | derived | open face of the rear plate, one `HolderGap` behind the back holder: 387 mm |
+| `RearPlateDepth` | 35 mm | rear plate thickness (Y) |
+| `RearWallThickness` | 10 mm | closed back wall that carries the gland threads |
+| `GlandRowZ` / `GlandRowPitch` | 20 / 32 mm | height of the lower PG11 row and the distance to the upper row |
+| `MainsGlandTopDistance` | 25 mm | PG21 mains gland centre below the top of the rear plate |
+
+The PG11 glands sit behind the module openings, `PsuCount` columns at `PsuPitch` in two rows; the PG21 gland sits centred above them. The threads are modelled Pg 11 and Pg 21 threads (DIN 40430) cut into the back wall, so the glands screw straight into the print without a lock nut. PG21 takes the H07RN-F 5G2.5 mains cable (about 15–17 mm outside diameter) with a gland of 13–18 mm clamping range; check the clamping range of the gland actually used. The layout leaves room for glands with SW 22 (PG11) and SW 33 (PG21).
 
 The entry chamfers pick their edges by point and cover three openings. After a change of `PsuCount`, the chamfer edges have to be picked again.
 
@@ -61,8 +70,9 @@ The entry chamfers pick their edges by point and cover three openings. After a c
 | `FrontHolder` | 162 623.96 mm³ |
 | `MiddleHolder` | 167 707.10 mm³ |
 | `BackHolder` | 208 314.17 mm³ |
+| `RearPlate` | 221 064.49 mm³ |
 
-The values match the FreeCAD design `3xR48xx_Gehäuse.FCStd` the model was rebuilt from; it is no longer in the repository but remains in its Git history. The back holder is 0.42 mm³ smaller because the 0.1 mm edge fillets of the FreeCAD design are left out.
+The three holders match the FreeCAD design `3xR48xx_Gehäuse.FCStd` the model was rebuilt from; it is no longer in the repository but remains in its Git history. The back holder is 0.42 mm³ smaller because the 0.1 mm edge fillets of the FreeCAD design are left out.
 
 ## Clearance
 
@@ -73,28 +83,29 @@ The openings are 41.2 × 105.5 mm. The upstream model uses 41.4 × 105.8 mm for 
 | File | Content |
 |---|---|
 | `r4875g1-3phase-charger.sc` | SolidCraft design |
-| `export/r4875g1-3phase-charger.step` | STEP export of the three holders, for CAD exchange |
-| `export/FrontHolder.3mf`, `export/MiddleHolder.3mf`, `export/BackHolder.3mf` | Bambu Studio print projects, see [Printing](#printing) |
+| `export/r4875g1-3phase-charger.step` | STEP export of the three holders and the rear plate, for CAD exchange |
+| `export/FrontHolder.3mf`, `export/MiddleHolder.3mf`, `export/BackHolder.3mf`, `export/RearPlate.3mf` | Bambu Studio print projects, see [Printing](#printing) |
 | `tools/make_bambu_projects.py` | builds the print projects from the print-face STLs in `build/` |
 
 ## Printing
 
-Each holder has its own Bambu Studio project in `export/`: laid on its print face, centred on the plate, with the Bambu Lab P1S 0.4 nozzle printer, the 0.20mm Standard process and Bambu PLA Basic. Bambu Studio opens them as projects, settings included; change the filament or the plate type there as needed.
+Each part has its own Bambu Studio project in `export/`: laid on its print face, centred on the plate, with the Bambu Lab P1S 0.4 nozzle printer, the 0.20mm Standard process and Bambu PLA Basic. Bambu Studio opens them as projects, settings included; change the filament or the plate type there as needed.
 
-Every holder lies on its rear face (+Y), so the front panel recess, the module pocket and the connector flange recess open upwards. All three slice without support:
+Every holder lies on its rear face (+Y), so the front panel recess, the module pocket and the connector flange recess open upwards. The rear plate lies on the outer face of its back wall, so its cavity opens upwards and the gland threads stand vertical. All four slice without support:
 
 | Project | Print time | Filament |
 |---|---|---|
 | `FrontHolder.3mf` | about 1.9 h | about 83 g |
 | `MiddleHolder.3mf` | about 1.8 h | about 82 g |
 | `BackHolder.3mf` | about 2.1 h | about 95 g |
+| `RearPlate.3mf` | about 2.0 h | about 101 g |
 
 The times and weights are slicer estimates with PLA Basic.
 
 ### Rebuilding the print projects
 
-1. In SolidCraft, export each body as binary STL to `build/<Holder>.stl` with `lay_on_print_faces: true` (`file.export_stl`). The print faces are not kept in the saved design, so mark them first with `body.print_face` on the rear face, in the left frame: `FrontHolder` at (2.5, `FrontHolderDepth`, `HolderHeight` / 2), `MiddleHolder` at (2.5, `MiddleHolderY + MiddleHolderDepth`, `HolderHeight` / 2), `BackHolder` at (2.5, `BackHolderY + BackHolderDepth`, `HolderHeight` / 2); with the defaults these are Y = 35, 164 and 293 mm at Z = 57.75 mm.
-2. Run `python tools/make_bambu_projects.py`. It centres each holder on the plate and has the Bambu Studio command line write `export/<Holder>.3mf`. It needs Bambu Studio in `C:\Program Files\Bambu Studio` (or the folder in `BAMBU_STUDIO`); it merges the system profiles' `inherits` chains first, because the command line does not.
+1. In SolidCraft, export each body as binary STL to `build/<Part>.stl` with `lay_on_print_faces: true` (`file.export_stl`). The print faces are not kept in the saved design, so mark them first with `body.print_face` on the rear face, in the left frame: `FrontHolder` at (2.5, `FrontHolderDepth`, `HolderHeight` / 2), `MiddleHolder` at (2.5, `MiddleHolderY + MiddleHolderDepth`, `HolderHeight` / 2), `BackHolder` at (2.5, `BackHolderY + BackHolderDepth`, `HolderHeight` / 2), `RearPlate` on the outer face of its back wall at (2.5, `RearPlateY + RearPlateDepth`, `HolderHeight` / 2); with the defaults these are Y = 35, 164, 293 and 422 mm at Z = 57.75 mm. Export `RearPlate` with `quality: "fine"` for the threads.
+2. Run `python tools/make_bambu_projects.py`. It centres each part on the plate and has the Bambu Studio command line write `export/<Part>.3mf`. It needs Bambu Studio in `C:\Program Files\Bambu Studio` (or the folder in `BAMBU_STUDIO`); it merges the system profiles' `inherits` chains first, because the command line does not.
 
 ## Inspiration and Dimensions
 
