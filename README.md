@@ -62,7 +62,7 @@ The entry chamfers pick their edges by point and cover three openings. After a c
 | `MiddleHolder` | 167 707.10 mm³ |
 | `BackHolder` | 208 314.17 mm³ |
 
-The values match the FreeCAD design `3xR48xx_Gehäuse.FCStd`. The back holder is 0.42 mm³ smaller because the 0.1 mm edge fillets of the FreeCAD design are left out.
+The values match the FreeCAD design `3xR48xx_Gehäuse.FCStd` the model was rebuilt from; it is no longer in the repository but remains in its Git history. The back holder is 0.42 mm³ smaller because the 0.1 mm edge fillets of the FreeCAD design are left out.
 
 ## Clearance
 
@@ -76,9 +76,6 @@ The openings are 41.2 × 105.5 mm. The upstream model uses 41.4 × 105.8 mm for 
 | `export/r4875g1-3phase-charger.step` | STEP export of the three holders, for CAD exchange |
 | `export/FrontHolder.3mf`, `export/MiddleHolder.3mf`, `export/BackHolder.3mf` | Bambu Studio print projects, see [Printing](#printing) |
 | `tools/make_bambu_projects.py` | builds the print projects from the print-face STLs in `build/` |
-| `3xR48xx_Gehäuse.FCStd` | FreeCAD design the SolidCraft model was rebuilt from |
-| `Source/huawei-r48xx/` | upstream project with the module and single-holder models |
-| `Source/psu-case-front.stl`, `Source/psu-case-back.stl` | closed-mesh exports of the upstream single-module holders |
 
 ## Printing
 
@@ -117,4 +114,4 @@ Many thanks for publishing the original models and dimensional information.
 
 The models and mechanical designs in this repository are licensed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
 
-Third-party source material remains subject to its respective upstream license: the `Source/huawei-r48xx/` submodule and the meshes exported from it (`Source/psu-case-*.stl`) are covered by the upstream MIT License.
+The repository contains no third-party files; the upstream project whose dimensions it uses is credited above.

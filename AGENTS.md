@@ -11,8 +11,7 @@ If the inherited files are not present: write all repository content in English,
 Mechanical mount for three Huawei R4875G1 rectifier modules standing side by side in the 3-phase charger: a front, a middle and a back holder.
 
 - `r4875g1-3phase-charger.sc` is the design and the single source of the geometry. `README.md` lists its parameters; keep both in step.
-- `3xR48xx_Gehäuse.FCStd` is the FreeCAD design the SolidCraft model was rebuilt from. It is reference material and is not edited further.
-- `Source/huawei-r48xx/` is the upstream project by Patrick (MIT License): `psu.scad` holds the rectifier dimensions, `psu-case.scad` the original single-module holders. `Source/psu-case-*.stl` are closed-mesh exports of those holders. Third-party files keep their license and are not modified.
+- The reference material the model was rebuilt from is no longer in the repository: the FreeCAD design `3xR48xx_Gehäuse.FCStd` and the upstream project https://github.com/patagonaa/huawei-r48xx by Patrick (MIT License; `psu.scad` holds the rectifier dimensions, `psu-case.scad` the original single-module holders). The FreeCAD design remains in the Git history before the commit that removed it; the upstream project is only on GitHub. Keep the credit to the upstream project in the README.
 
 ## Model Conventions
 
