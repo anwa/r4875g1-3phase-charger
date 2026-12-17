@@ -5,7 +5,7 @@ Mechanical mount for three Huawei R4875G1 rectifier modules used by the 3-phase 
 * **Front holder**: takes the front panel in a recess and has the grooves for the locking and release nubs of the module latch.
 * **Middle holder**: supports the module body halfway along its length.
 * **Back holder**: takes the end of the module body and the rear card-edge connector with its flange, screw holes and pin holes.
-* **Rear plate**: closes the wiring space behind the back holder. It has the outline and depth of the holders, one opening across all modules without the webs, and a closed 10 mm back wall with modelled threads for six PG11 cable glands and one PG21 gland for the mains cable. Pockets on its inner floor hold the WAGO 221 lever nuts that distribute the mains supply.
+* **Rear plate**: closes the wiring space behind the back holder. It has the outline and depth of the holders, one opening across all modules without the webs, and a closed 10 mm back wall with modelled threads for six PG11 cable glands and one PG21 gland for the mains cable. Snap-in spring shelves at the bottom of its back wall hold the WAGO 221 lever nuts that distribute the mains supply.
 
 The design is `r4875g1-3phase-charger.sc` (SolidCraft). It is fully parametric: every size and position follows the parameters below.
 
@@ -58,17 +58,20 @@ The parts sit at their assembled positions, with the same gap of 94 mm (`HolderG
 | `RearWallThickness` | 10 mm | closed back wall that carries the gland threads |
 | `GlandTopDistance` / `GlandRowPitch` | 20 / 32 mm | upper PG11 row below the top of the rear plate, and the distance down to the lower row |
 | `GlandEdgeDistance` | 23 mm | right PG11 column (seen from the front, +X) from the right edge of the rear plate |
-| `MainsGlandSideDistance` / `MainsGlandZ` | 21 / 25 mm | PG21 mains gland centre from the left edge (seen from the front) and above the bottom of the rear plate |
-| `LeverNutWidth5` / `LeverNutWidth3` / `LeverNutWidth2` | 29.9 / 18.8 / 13.1 mm | width of a WAGO 221-415, 221-413 and 221-412 |
-| `LeverNutDepth` | 18.8 mm | lever nut length from wire entry to back |
-| `LeverNutClearance` | 0.15 mm | clearance on each side of a lever nut in its pocket |
-| `LeverNutRib` / `LeverNutRibHeight` | 1.2 / 6 mm | ribs between the pockets |
-| `LeverNutStopHeight` / `LeverNutStopThickness` | 1.5 / 1.2 mm | front stop below the wire entries |
-| `LeverNutPocket5`, `LeverNutPocket3`, `LeverNutPocket2`, `LeverNutRowRight`, `LeverNutRowWidth`, `LeverNutRowLeft`, `LeverNutFrontY`, `LeverNutRibLength` | derived | pocket widths and the position of the lever nut row |
+| `MainsGlandSideDistance` / `MainsGlandZ` | 19.5 / 32 mm | PG21 mains gland centre from the left edge (seen from the front) and above the bottom of the rear plate |
+| `LeverNutWidth5` / `LeverNutWidth3` / `LeverNutWidth2` | 30 / 18.8 / 13.1 mm | width of a WAGO 221-415, 221-413 and 221-412 (datasheets) |
+| `LeverNutDepth` / `LeverNutHeight` | 18.6 / 8.4 mm | lever nut length from wire entry to back, and height (datasheets) |
+| `LeverNutWidthFit` / `LeverNutHeightFit` | −0.1 / −0.2 mm | pocket size minus lever nut size: a slight press fit, as in the reference holder |
+| `LeverNutPocketDepth` | 3.3 mm | depth of the pockets in the back wall that take the back end of the lever nuts |
+| `LeverNutShelfThickness` | 3 mm | thickness of the spring shelves the lever nuts lie on |
+| `LeverNutSpringGap` / `LeverNutSpringSlotDepth` | 3 / 4.8 mm | free space below the shelves, and the slot under them into the back wall that lengthens the spring |
+| `LeverNutBeadRadius` / `LeverNutBeadOffset` | 1.5 / 1.2 mm | snap bead at the shelf tip, and its centre's distance in front of the lever nut |
+| `LeverNutGap` | 3 mm | gap between neighbouring shelves and to the right wall |
+| `LeverNutPocket5`, `LeverNutPocket3`, `LeverNutPocket2`, `LeverNutPocketHeight`, `LeverNutRowRight`, `LeverNutRowWidth`, `LeverNutRowLeft`, `LeverNutWallY`, `LeverNutBeadY`, `LeverNutShelfTop`, `LeverNutXL2`, `LeverNutXL3`, `LeverNutXN`, `LeverNutXPE` | derived | pocket sizes and the positions of the shelves, beads and pockets |
 
-The module connector stands at the +X side of each opening with its two DC tabs at the top and the AC tabs at the bottom. The PG11 glands for the 25 mm² DC cables therefore sit in the upper half, so the stiff cables leave the connectors as straight as possible: `PsuCount` columns at the module pitch `PsuPitch`, the right one `GlandEdgeDistance` from the right edge (seen from the front), in two rows (X 130.6, 79.4 and 28.2 mm at Z 95.5 and 63.5 mm). The columns are deliberately not symmetric to the plate. The PG21 mains gland sits in the bottom left corner (X 21, Z 25 mm), clear of the lever nut row. The threads are modelled Pg 11 and Pg 21 threads (DIN 40430) cut into the back wall, so the glands screw straight into the print without a lock nut. PG21 takes the H07RN-F 5G2.5 mains cable (about 15–17 mm outside diameter) with a gland of 13–18 mm clamping range; check the clamping range of the gland actually used. The PG11 glands clamp the 25 mm² DC cables of 6.7 mm outside diameter. The layout leaves room for glands with SW 22 (PG11) and SW 33 (PG21).
+The module connector stands at the +X side of each opening with its two DC tabs at the top and the AC tabs at the bottom. The PG11 glands for the 25 mm² DC cables therefore sit in the upper half, so the stiff cables leave the connectors as straight as possible: `PsuCount` columns at the module pitch `PsuPitch`, the right one `GlandEdgeDistance` from the right edge (seen from the front), in two rows (X 130.6, 79.4 and 28.2 mm at Z 95.5 and 63.5 mm). The columns are deliberately not symmetric to the plate. The PG21 mains gland sits in the bottom left corner (X 19.5, Z 32 mm), above the left end of the lever nut row. The threads are modelled Pg 11 and Pg 21 threads (DIN 40430) cut into the back wall, so the glands screw straight into the print without a lock nut. PG21 takes the H07RN-F 5G2.5 mains cable (about 15–17 mm outside diameter) with a gland of 13–18 mm clamping range; check the clamping range of the gland actually used. The PG11 glands clamp the 25 mm² DC cables of 6.7 mm outside diameter. The layout leaves room for glands with SW 22 (PG11) and SW 33 (PG21).
 
-The mains supply is distributed on WAGO 221 lever nuts: N and PE on a 221-415 each, L1 on a 221-413, L2 and L3 on a 221-412 each. They stand in one row of pockets on the inner floor of the rear plate, from left to right (seen from the front) L1, N, L2, PE, L3, so each phase lies below the AC tabs of its module (pockets from X 37.5, 57.8, 89.2, 103.8 and 135.2 mm). The row ends at the inner face of the right wall. Each lever nut stands on the floor with its levers up and its wire entries towards the modules; it rests against the back wall and is kept there by a 1.5 mm stop below the wire entries. Ribs 6 mm high between the pockets locate it sideways and leave the levers free. Gravity, the snug fit and the wires keep it in place. The width of the 221-412 is taken as 13.1 mm and not yet confirmed by a measurement; if the lever nuts sit too tight or too loose, change `LeverNutClearance` or the widths.
+The mains supply is distributed on WAGO 221 lever nuts: L1 on a 221-413, L2 and L3 on a 221-412 each, N and PE on a 221-415 each (sizes from the WAGO datasheets). They sit in one row at the bottom of the back wall, from left to right (seen from the front) L1, L2, L3, N, PE (from X 29.1, 50.8, 66.8, 82.8 and 115.7 mm), each with its levers up and its wire entries towards the modules. The holding principle is taken from the user's reference holder `Wagoklemme_221_Halter_v8`: each lever nut lies on its own 3 mm spring shelf that sticks out of the back wall, its back end in a 3.3 mm pocket in the wall, and a 1.5 mm round bead at the shelf tip snaps over its front end. A gap below each shelf and a slot under it into the back wall let the shelf flex; 3 mm gaps between the shelves let each flex on its own. The pockets are 0.1 mm narrower and 0.2 mm lower than the lever nuts, as in the reference holder. If they sit too tight or too loose, change `LeverNutWidthFit`, `LeverNutHeightFit` or `LeverNutBeadOffset`.
 
 The entry chamfers pick their edges by point and cover three openings. After a change of `PsuCount`, the chamfer edges have to be picked again.
 
@@ -79,7 +82,7 @@ The entry chamfers pick their edges by point and cover three openings. After a c
 | `FrontHolder` | 162 623.96 mm³ |
 | `MiddleHolder` | 167 707.10 mm³ |
 | `BackHolder` | 208 314.17 mm³ |
-| `RearPlate` | 221 986.63 mm³ |
+| `RearPlate` | 222 285.87 mm³ |
 
 The three holders match the FreeCAD design `3xR48xx_Gehäuse.FCStd` the model was rebuilt from; it is no longer in the repository but remains in its Git history. The back holder is 0.42 mm³ smaller because the 0.1 mm edge fillets of the FreeCAD design are left out.
 
@@ -100,14 +103,14 @@ The openings are 41.2 × 105.5 mm. The upstream model uses 41.4 × 105.8 mm for 
 
 Each part has its own Bambu Studio project in `export/`: laid on its print face, centred on the plate, with the Bambu Lab P1S 0.4 nozzle printer, the 0.20mm Standard process and Bambu PLA Basic. Bambu Studio opens them as projects, settings included; change the filament or the plate type there as needed.
 
-Every holder lies on its rear face (+Y), so the front panel recess, the module pocket and the connector flange recess open upwards. The rear plate lies on the outer face of its back wall, so its cavity opens upwards and the gland threads stand vertical. All four slice without support:
+Every holder lies on its rear face (+Y), so the front panel recess, the module pocket and the connector flange recess open upwards. The rear plate lies on the outer face of its back wall, so its cavity opens upwards, the gland threads stand vertical and the lever nut shelves stand upright, as the reference holder prints its spring walls. All four slice without support. For the rear plate Bambu Studio warns about a floating cantilever; the steepest overhangs are the lower quarters of the 1.5 mm snap beads, as in the reference holder.
 
 | Project | Print time | Filament |
 |---|---|---|
 | `FrontHolder.3mf` | about 1.9 h | about 83 g |
 | `MiddleHolder.3mf` | about 1.8 h | about 82 g |
 | `BackHolder.3mf` | about 2.1 h | about 95 g |
-| `RearPlate.3mf` | about 2.1 h | about 102 g |
+| `RearPlate.3mf` | about 2.8 h | about 108 g |
 
 The times and weights are slicer estimates with PLA Basic.
 
