@@ -6,8 +6,8 @@ Mechanical mount for three Huawei R4875G1 rectifier modules used by the 3-phase 
 * **Middle holder**: supports the module body halfway along its length.
 * **Back holder**: takes the end of the module body and the rear card-edge connector with its flange, screw holes and pin holes.
 * **Rear plate**: closes the wiring space behind the back holder. It has the outline and depth of the holders, one opening across all modules without the webs, and a closed 10 mm back wall with modelled threads for six PG11 cable glands and one PG21 gland for the mains cable. Snap-in spring shelves at the bottom of its back wall hold the WAGO 221 lever nuts that distribute the mains supply.
-* **Fan adapters**: three 12 mm plates under the four parts, each carrying an ARCTIC S12038-8K fan (120 × 120 × 38 mm) below one of the gaps between the parts. They meet in the middle of the middle and the back holder (front 146.5 mm, middle 129 mm, back 146.5 mm long), so together they end flush with the front holder and the rear plate. Each is screwed into two parts.
-* **Sheet recess**: the tops of the four parts are lowered by the sheet thickness inside a 5 mm rim, so a perforated aluminium sheet of 143.6 × 412 mm lies flush in them.
+* **Fan adapters**: three 12 mm plates under the four parts, each carrying an ARCTIC S12038-8K fan (120 × 120 × 38 mm) below one of the gaps between the parts. They meet in the middle of the middle and the back holder (front 146.5 mm, middle 129 mm, back 146.5 mm long), so together they end flush with the front holder and the rear plate. Each is screwed into two parts. The fan sits 1 mm deep in a pocket in the underside. A conical air duct leads from the fan (Ø 116 mm) through the adapter and 6 mm up into the bottoms of the parts, where it ends on their faces at the width of the gap (94 mm), so the bottoms of the parts no longer stand as flat ledges over the fan.
+* **Sheet recess**: the tops of the four parts are lowered by the sheet thickness inside a 2 mm rim, so a perforated aluminium sheet of 149.6 × 418 mm lies flush in them.
 
 The design is `r4875g1-3phase-charger.sc` (SolidCraft). It is fully parametric: every size and position follows the parameters below.
 
@@ -72,9 +72,11 @@ The parts sit at their assembled positions, with the same gap of 94 mm (`HolderG
 | `LeverNutBeadRadius` / `LeverNutBeadOffset` | 1.5 / 1.2 mm | snap bead at the shelf tip, and its centre's distance in front of the lever nut |
 | `LeverNutGap` | 3 mm | gap between neighbouring shelves |
 | `InsertHoleDiameter` / `InsertHoleDepth` / `InsertFloor` | 5.4 / 9.5 / 1.5 mm | holes for the ruthex RX-M4x8.1 threaded inserts (ruthex: 5.6 mm, at least 9.1 mm deep; 5.4 mm is the drill used), and the material left below a blind hole |
-| `SheetThickness` / `SheetRim` | 2 / 5 mm | depth of the sheet recess in the tops, and the rim around it at the outer edges |
+| `SheetThickness` / `SheetRim` | 2 / 2 mm | depth of the sheet recess in the tops, and the rim around it at the outer edges |
 | `SheetScrewEdge` | 7 mm | sheet screws from the long sheet edges |
-| `FanSize` / `FanHolePitch` / `FanOpeningDiameter` | 120 / 105 / 115 mm | fan frame size and hole pitch (ARCTIC spec sheet), and the air opening of the adapters (assumed) |
+| `FanSize` / `FanHolePitch` | 120 / 105 mm | fan frame size and hole pitch (ARCTIC spec sheet) |
+| `FanRecess` / `FanPocketClearance` | 1 / 0.25 mm | depth of the fan pocket in the adapter underside, and the clearance on each side of the fan frame |
+| `FanDuctInletDiameter` / `FanDuctTopHeight` | 116 / 6 mm | air duct diameter at the fan (assumed from the fan's inner frame), and how far the duct reaches up into the parts; its top diameter is `HolderGap` |
 | `AdapterThickness` | 12 mm | thickness of the fan adapters |
 | `AdapterScrewX` | derived | adapter screws from the side edges, centred in the strip beside the fan: 8.4 mm |
 | `AdapterScrewLength` / `ScrewEngagement` | 16 / 8 mm | M4 screw length for the adapters, and how far it reaches into the insert |
@@ -94,27 +96,42 @@ All screws are M4 cap screws (head 6.4 × 3.9 mm) in ruthex RX-M4x8.1 threaded i
 
 | Joint | Inserts | Screw |
 |---|---|---|
-| Fan adapter to the parts | 12 in the bottoms of the parts: front holder and rear plate 2 each, middle and back holder 4 each (2 for each adapter), at `AdapterScrewX` from the side edges | M4x16 with washer 9 × 0.85 mm from below, head in a Ø 10 × 4.85 mm counterbore, 8 mm into the insert |
-| Fan to the adapter | 4 per adapter, from below at the fan hole pitch of 105 mm | M4x10 or M4x12 through the fan flange; the hole is 9.5 mm deep |
-| Sheet to the parts | 3 per part in the floor of the sheet recess, at 12, 76.8 and 141.6 mm, in the middle of each part's depth | M4x8 or M4x10 through the 1.5–2 mm sheet |
+| Fan adapter to the parts | in the bottoms of the parts: front holder and rear plate 2 each, middle and back holder 4 each (2 for each adapter), at `AdapterScrewX` from the side edges | M4x16 with washer 9 × 0.85 mm from below, head in a Ø 10 × 4.85 mm counterbore, 8 mm into the insert |
+| Fan to the adapter | 4 per adapter, in the floor of the fan pocket at the fan hole pitch of 105 mm | M4x12 through the 5 mm fan flange, 7 mm into the insert (M4x10: 5 mm); the hole is 9.5 mm deep |
+| Sheet to the parts | 3 per part in the floor of the sheet recess, at X 9, 76.8 and 144.6 mm, in the middle of each part's depth | M4x10 through a 2 mm sheet, 8 mm into the insert (M4x8: 6 mm) |
 
-The adapter screws lie beside the fans, so they stay reachable with the fans mounted. The fan flange thickness is not in the ARCTIC spec sheet; with a flange of at least 2.5 mm, an M4x12 stays within the 9.5 mm hole. A 1.5 mm sheet lies 0.5 mm below the rim.
+The adapter screws lie beside the fans, so they stay reachable with the fans mounted. A 1.5 mm sheet lies 0.5 mm below the rim.
 
-The entry chamfers pick their edges by point and cover three openings. After a change of `PsuCount`, the chamfer edges have to be picked again.
+### Bill of Materials
+
+| Qty | Item | Use |
+|---|---|---|
+| 36 | ruthex RX-M4x8.1 threaded insert (hole Ø 5.4 mm, 9.5 mm deep) | 12 adapter screws, 12 fan screws, 12 sheet screws |
+| 12 | M4x16 cap screw | fan adapters to the parts |
+| 12 | washer 9 × 0.85 mm (M4) | under the adapter screws |
+| 12 | M4x12 cap screw | fans to the adapters |
+| 12 | M4x10 cap screw | sheet to the parts |
+| 3 | ARCTIC S12038-8K fan, 120 × 120 × 38 mm | one per adapter |
+| 1 | perforated aluminium sheet 149.6 × 418 × 2 mm (1.5 mm fits) | top cover, 12 holes Ø 4.5 mm as above |
+| 6 | PG11 cable gland (SW 22) | DC cables, 6.7 mm outside diameter |
+| 1 | PG21 cable gland (SW 33), clamping range 13–18 mm | mains cable H07RN-F 5G2.5 |
+| 1 | WAGO 221-413 | L1 |
+| 2 | WAGO 221-412 | L2, L3 |
+| 2 | WAGO 221-415 | N, PE |
 
 ## Reference Volumes
 
 | Body | Volume |
 |---|---|
-| `FrontHolder` | 228 184.11 mm³ |
-| `MiddleHolder` | 231 396.10 mm³ |
-| `BackHolder` | 272 003.17 mm³ |
-| `RearPlate` | 287 846.02 mm³ |
-| `FanAdapterFront` | 142 537.29 mm³ |
-| `FanAdapterMiddle` | 110 281.29 mm³ |
-| `FanAdapterBack` | 142 537.29 mm³ |
+| `FrontHolder` | 226 684.33 mm³ |
+| `MiddleHolder` | 230 491.75 mm³ |
+| `BackHolder` | 271 098.82 mm³ |
+| `RearPlate` | 286 346.24 mm³ |
+| `FanAdapterFront` | 150 090.82 mm³ |
+| `FanAdapterMiddle` | 117 834.82 mm³ |
+| `FanAdapterBack` | 150 090.82 mm³ |
 
-Up to v0.4.0 the three holders matched the FreeCAD design `3xR48xx_Gehäuse.FCStd` the model was rebuilt from (it is no longer in the repository but remains in its Git history). Since v0.6.0 they differ from it by the thicker top and bottom frames, the sheet recess and the insert holes.
+Up to v0.4.0 the three holders matched the FreeCAD design `3xR48xx_Gehäuse.FCStd` the model was rebuilt from (it is no longer in the repository but remains in its Git history). Since v0.6.0 they differ from it by the thicker top and bottom frames, the sheet recess, the insert holes and the air ducts.
 
 ## Clearance
 
@@ -133,17 +150,17 @@ The openings are 41.2 × 105.5 mm. The upstream model uses 41.4 × 105.8 mm for 
 
 Each part has its own Bambu Studio project in `export/`: laid on its print face, centred on the plate, with the Bambu Lab P1S 0.4 nozzle printer, the 0.20mm Standard process and Bambu PLA Basic. Bambu Studio opens them as projects, settings included; change the filament or the plate type there as needed.
 
-Every holder lies on its rear face (+Y), so the front panel recess, the module pocket and the connector flange recess open upwards. The rear plate lies on the outer face of its back wall, so its cavity opens upwards, the gland threads stand vertical and the lever nut shelves stand upright, as the reference holder prints its spring walls. The insert holes of the holders and the rear plate run horizontally in this position. The fan adapters lie on their top face (the side towards the parts), so the counterbores and the fan insert holes open upwards. All seven slice without support and without warnings.
+Every holder lies on its rear face (+Y), so the front panel recess, the module pocket and the connector flange recess open upwards. The rear plate lies on the outer face of its back wall, so its cavity opens upwards, the gland threads stand vertical and the lever nut shelves stand upright, as the reference holder prints its spring walls. The insert holes of the holders and the rear plate run horizontally in this position. The fan adapters lie on their top face (the side towards the parts), so the counterbores, the fan pocket and the fan insert holes open upwards and the air duct widens upwards. All seven slice without support and without warnings.
 
 | Project | Print time | Filament |
 |---|---|---|
 | `FrontHolder.3mf` | about 2.3 h | about 102 g |
-| `MiddleHolder.3mf` | about 2.2 h | about 101 g |
-| `BackHolder.3mf` | about 2.5 h | about 113 g |
+| `MiddleHolder.3mf` | about 2.2 h | about 100 g |
+| `BackHolder.3mf` | about 2.5 h | about 112 g |
 | `RearPlate.3mf` | about 2.7 h | about 127 g |
-| `FanAdapterFront.3mf` | about 1.2 h | about 59 g |
-| `FanAdapterMiddle.3mf` | about 1.1 h | about 49 g |
-| `FanAdapterBack.3mf` | about 1.2 h | about 59 g |
+| `FanAdapterFront.3mf` | about 1.4 h | about 64 g |
+| `FanAdapterMiddle.3mf` | about 1.2 h | about 54 g |
+| `FanAdapterBack.3mf` | about 1.4 h | about 64 g |
 
 The times and weights are slicer estimates with PLA Basic.
 
