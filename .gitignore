@@ -1,0 +1,10 @@
+# SolidCraft lock and backup files
+.~*.lock
+*.sc.bak
+
+# FreeCAD backup files
+*.FCBak
+*.FCStd1
+
+# Intermediate slicer meshes
+build/
