@@ -1,0 +1,6 @@
+* text=auto eol=lf
+
+# Design and exports are stored byte for byte
+*.sc binary
+*.3mf binary
+*.step -text

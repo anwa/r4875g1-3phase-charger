@@ -32,3 +32,4 @@ Before every commit that changes the design:
 - `measure` every body and compare the volumes with the values in `README.md`; update the table with a deliberate change.
 - Try changed parameters on a checkpoint (`edit.checkpoint`, `parameters.change`, `edit.restore_checkpoint`): no feature may fail.
 - Re-export `export/r4875g1-3phase-charger.step` from the saved design.
+- Rebuild the Bambu Studio projects `export/<Holder>.3mf` for the user's Bambu Lab P1S as the README describes: print-face STLs in `build/` (ignored), then `tools/make_bambu_projects.py`. Never write them with a plain SolidCraft 3MF export.

@@ -73,10 +73,31 @@ The openings are 41.2 × 105.5 mm. The upstream model uses 41.4 × 105.8 mm for 
 | File | Content |
 |---|---|
 | `r4875g1-3phase-charger.sc` | SolidCraft design |
-| `export/r4875g1-3phase-charger.step` | STEP export of the three holders |
+| `export/r4875g1-3phase-charger.step` | STEP export of the three holders, for CAD exchange |
+| `export/FrontHolder.3mf`, `export/MiddleHolder.3mf`, `export/BackHolder.3mf` | Bambu Studio print projects, see [Printing](#printing) |
+| `tools/make_bambu_projects.py` | builds the print projects from the print-face STLs in `build/` |
 | `3xR48xx_Gehäuse.FCStd` | FreeCAD design the SolidCraft model was rebuilt from |
 | `Source/huawei-r48xx/` | upstream project with the module and single-holder models |
 | `Source/psu-case-front.stl`, `Source/psu-case-back.stl` | closed-mesh exports of the upstream single-module holders |
+
+## Printing
+
+Each holder has its own Bambu Studio project in `export/`: laid on its print face, centred on the plate, with the Bambu Lab P1S 0.4 nozzle printer, the 0.20mm Standard process and Bambu PLA Basic. Bambu Studio opens them as projects, settings included; change the filament or the plate type there as needed.
+
+Every holder lies on its rear face (+Y), so the front panel recess, the module pocket and the connector flange recess open upwards. All three slice without support:
+
+| Project | Print time | Filament |
+|---|---|---|
+| `FrontHolder.3mf` | about 1.9 h | about 83 g |
+| `MiddleHolder.3mf` | about 1.8 h | about 82 g |
+| `BackHolder.3mf` | about 2.1 h | about 95 g |
+
+The times and weights are slicer estimates with PLA Basic.
+
+### Rebuilding the print projects
+
+1. In SolidCraft, export each body as binary STL to `build/<Holder>.stl` with `lay_on_print_faces: true` (`file.export_stl`). The print faces are not kept in the saved design, so mark them first with `body.print_face` on the rear face, in the left frame: `FrontHolder` at (2.5, `FrontHolderDepth`, `HolderHeight` / 2), `MiddleHolder` at (2.5, `MiddleHolderY + MiddleHolderDepth`, `HolderHeight` / 2), `BackHolder` at (2.5, `BackHolderY + BackHolderDepth`, `HolderHeight` / 2); with the defaults these are Y = 35, 164 and 293 mm at Z = 57.75 mm.
+2. Run `python tools/make_bambu_projects.py`. It centres each holder on the plate and has the Bambu Studio command line write `export/<Holder>.3mf`. It needs Bambu Studio in `C:\Program Files\Bambu Studio` (or the folder in `BAMBU_STUDIO`); it merges the system profiles' `inherits` chains first, because the command line does not.
 
 ## Inspiration and Dimensions
 
