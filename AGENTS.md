@@ -8,7 +8,7 @@ If the inherited files are not present: write all repository content in English,
 
 ## Project
 
-Mechanical mount for three Huawei R4875G1 rectifier modules standing side by side in the 3-phase charger: a front, a middle and a back holder, and a rear plate with the cable gland threads.
+Mechanical mount for three Huawei R4875G1 rectifier modules standing side by side in the 3-phase charger: a front, a middle and a back holder, a rear plate with the cable gland threads, three fan adapters below and a recess for a perforated sheet on top.
 
 - `r4875g1-3phase-charger.sc` is the design and the single source of the geometry. `README.md` lists its parameters; keep both in step.
 - The reference material the model was rebuilt from is no longer in the repository: the FreeCAD design `3xR48xx_Gehäuse.FCStd` and the upstream project https://github.com/patagonaa/huawei-r48xx by Patrick (MIT License; `psu.scad` holds the rectifier dimensions, `psu-case.scad` the original single-module holders). The FreeCAD design remains in the Git history before the commit that removed it; the upstream project is only on GitHub. Keep the credit to the upstream project in the README.
