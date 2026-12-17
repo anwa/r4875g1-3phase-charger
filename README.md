@@ -155,24 +155,26 @@ The openings are 41.2 × 105.5 mm. The upstream model uses 41.4 × 105.8 mm for 
 
 Each part has its own Bambu Studio project in `export/`: laid on its print face, centred on the plate, with the Bambu Lab P1S 0.4 nozzle printer, the 0.20mm Standard process and Bambu PLA Basic. Bambu Studio opens them as projects, settings included; change the filament or the plate type there as needed.
 
+The projects print with 3 walls instead of the profile's 2, for the gland threads, the lever nut shelves and the thin frames. Every threaded insert hole sits in a cylindrical modifier `InsertReinforcement<n>` (Ø 12 mm, 2 mm past both ends of the hole) with 100 % infill and 4 walls, so the inserts are pressed into solid plastic instead of the 15 % infill: 5 in the front holder and the rear plate, 7 in the middle and the back holder, 4 in each fan adapter. They are listed below the part in Bambu Studio's object list and can be changed or removed there.
+
 Every holder lies on its rear face (+Y), so the front panel recess, the module pocket and the connector flange recess open upwards. The rear plate lies on the outer face of its back wall, so its cavity opens upwards, the gland threads stand vertical and the lever nut shelves stand upright, as the reference holder prints its spring walls. The insert holes of the holders and the rear plate run horizontally in this position. The fan adapters lie on their top face (the side towards the parts), so the counterbores, the fan pocket and the fan insert holes open upwards and the air duct widens upwards. All seven slice without support and without warnings.
 
 | Project | Print time | Filament |
 |---|---|---|
-| `FrontHolder.3mf` | about 2.3 h | about 102 g |
-| `MiddleHolder.3mf` | about 2.2 h | about 100 g |
-| `BackHolder.3mf` | about 2.5 h | about 112 g |
-| `RearPlate.3mf` | about 2.7 h | about 127 g |
-| `FanAdapterFront.3mf` | about 1.4 h | about 64 g |
-| `FanAdapterMiddle.3mf` | about 1.2 h | about 54 g |
-| `FanAdapterBack.3mf` | about 1.4 h | about 64 g |
+| `FrontHolder.3mf` | about 2.7 h | about 126 g |
+| `MiddleHolder.3mf` | about 2.8 h | about 128 g |
+| `BackHolder.3mf` | about 3.1 h | about 141 g |
+| `RearPlate.3mf` | about 3.1 h | about 148 g |
+| `FanAdapterFront.3mf` | about 1.7 h | about 74 g |
+| `FanAdapterMiddle.3mf` | about 1.5 h | about 63 g |
+| `FanAdapterBack.3mf` | about 1.7 h | about 74 g |
 
 The times and weights are slicer estimates with PLA Basic.
 
 ### Rebuilding the print projects
 
 1. In SolidCraft, export each body as binary STL to `build/<Part>.stl` with `lay_on_print_faces: true` (`file.export_stl`). The print faces are not kept in the saved design, so mark them first with `body.print_face` on the rear face, in the left frame: `FrontHolder` at (2.5, `FrontHolderDepth`, `HolderHeight` / 2), `MiddleHolder` at (2.5, `MiddleHolderY + MiddleHolderDepth`, `HolderHeight` / 2), `BackHolder` at (2.5, `BackHolderY + BackHolderDepth`, `HolderHeight` / 2), `RearPlate` on the outer face of its back wall at (2.5, `RearPlateY + RearPlateDepth`, `HolderHeight` / 2); with the defaults these are Y = 35, 164, 293 and 422 mm at Z = 64.75 mm. The fan adapters lie on their top face: `FanAdapterFront` at (2, 2, 0), `FanAdapterMiddle` at (2, `AdapterSplitFront` + 2, 0), `FanAdapterBack` at (2, `AdapterSplitBack` + 2, 0). The point goes in the field `point`; a call without it clears the print face. Export `RearPlate` with `quality: "fine"` for the threads.
-2. Run `python tools/make_bambu_projects.py`. It centres each part on the plate and has the Bambu Studio command line write `export/<Part>.3mf`. It needs Bambu Studio in `C:\Program Files\Bambu Studio` (or the folder in `BAMBU_STUDIO`); it merges the system profiles' `inherits` chains first, because the command line does not.
+2. Run `python tools/make_bambu_projects.py`. It centres each part on the plate, has the Bambu Studio command line write `export/<Part>.3mf` with 3 walls, then finds the Ø 5.4 mm insert holes in the mesh and adds the reinforcing modifiers to the project. It stops if a part has not the expected number of insert holes (`INSERT_HOLES` in the script); update that table when the design gets more or fewer inserts. It needs Bambu Studio in `C:\Program Files\Bambu Studio` (or the folder in `BAMBU_STUDIO`); it merges the system profiles' `inherits` chains first, because the command line does not.
 
 ## Inspiration and Dimensions
 
