@@ -5,7 +5,7 @@ Mechanical mount for three Huawei R4875G1 rectifier modules used by the 3-phase 
 * **Front holder**: takes the front panel in a recess and has the grooves for the locking and release nubs of the module latch.
 * **Middle holder**: supports the module body halfway along its length.
 * **Back holder**: takes the end of the module body and the rear card-edge connector with its flange, screw holes and pin holes.
-* **Rear plate**: closes the wiring space behind the back holder. It has the outline and depth of the holders, one opening across all modules without the webs, and a closed 10 mm back wall with modelled threads for six PG11 cable glands and one PG21 gland for the mains cable.
+* **Rear plate**: closes the wiring space behind the back holder. It has the outline and depth of the holders, one opening across all modules without the webs, and a closed 10 mm back wall with modelled threads for six PG11 cable glands and one PG21 gland for the mains cable. Pockets on its inner floor hold the WAGO 221 lever nuts that distribute the mains supply.
 
 The design is `r4875g1-3phase-charger.sc` (SolidCraft). It is fully parametric: every size and position follows the parameters below.
 
@@ -58,9 +58,17 @@ The parts sit at their assembled positions, with the same gap of 94 mm (`HolderG
 | `RearWallThickness` | 10 mm | closed back wall that carries the gland threads |
 | `GlandTopDistance` / `GlandRowPitch` | 20 / 32 mm | upper PG11 row below the top of the rear plate, and the distance down to the lower row |
 | `GlandEdgeDistance` | 23 mm | right PG11 column (seen from the front, +X) from the right edge of the rear plate |
-| `MainsGlandBottomDistance` | 25 mm | PG21 mains gland centre above the bottom of the rear plate |
+| `MainsGlandSideDistance` / `MainsGlandZ` | 21 / 25 mm | PG21 mains gland centre from the left edge (seen from the front) and above the bottom of the rear plate |
+| `LeverNutWidth5` / `LeverNutWidth3` / `LeverNutWidth2` | 29.9 / 18.8 / 13.1 mm | width of a WAGO 221-415, 221-413 and 221-412 |
+| `LeverNutDepth` | 18.8 mm | lever nut length from wire entry to back |
+| `LeverNutClearance` | 0.15 mm | clearance on each side of a lever nut in its pocket |
+| `LeverNutRib` / `LeverNutRibHeight` | 1.2 / 6 mm | ribs between the pockets |
+| `LeverNutStopHeight` / `LeverNutStopThickness` | 1.5 / 1.2 mm | front stop below the wire entries |
+| `LeverNutPocket5`, `LeverNutPocket3`, `LeverNutPocket2`, `LeverNutRowRight`, `LeverNutRowWidth`, `LeverNutRowLeft`, `LeverNutFrontY`, `LeverNutRibLength` | derived | pocket widths and the position of the lever nut row |
 
-The module connector stands at the +X side of each opening with its two DC tabs at the top and the AC tabs at the bottom. The PG11 glands for the 25 mm² DC cables therefore sit in the upper half, so the stiff cables leave the connectors as straight as possible: `PsuCount` columns at the module pitch `PsuPitch`, the right one `GlandEdgeDistance` from the right edge (seen from the front), in two rows (X 130.6, 79.4 and 28.2 mm at Z 95.5 and 63.5 mm). The columns are deliberately not symmetric to the plate. The PG21 mains gland sits centred at the bottom, next to the AC tabs (X 76.8, Z 25 mm). The threads are modelled Pg 11 and Pg 21 threads (DIN 40430) cut into the back wall, so the glands screw straight into the print without a lock nut. PG21 takes the H07RN-F 5G2.5 mains cable (about 15–17 mm outside diameter) with a gland of 13–18 mm clamping range; check the clamping range of the gland actually used. The PG11 glands clamp the 25 mm² DC cables of 6.7 mm outside diameter. The layout leaves room for glands with SW 22 (PG11) and SW 33 (PG21).
+The module connector stands at the +X side of each opening with its two DC tabs at the top and the AC tabs at the bottom. The PG11 glands for the 25 mm² DC cables therefore sit in the upper half, so the stiff cables leave the connectors as straight as possible: `PsuCount` columns at the module pitch `PsuPitch`, the right one `GlandEdgeDistance` from the right edge (seen from the front), in two rows (X 130.6, 79.4 and 28.2 mm at Z 95.5 and 63.5 mm). The columns are deliberately not symmetric to the plate. The PG21 mains gland sits in the bottom left corner (X 21, Z 25 mm), clear of the lever nut row. The threads are modelled Pg 11 and Pg 21 threads (DIN 40430) cut into the back wall, so the glands screw straight into the print without a lock nut. PG21 takes the H07RN-F 5G2.5 mains cable (about 15–17 mm outside diameter) with a gland of 13–18 mm clamping range; check the clamping range of the gland actually used. The PG11 glands clamp the 25 mm² DC cables of 6.7 mm outside diameter. The layout leaves room for glands with SW 22 (PG11) and SW 33 (PG21).
+
+The mains supply is distributed on WAGO 221 lever nuts: N and PE on a 221-415 each, L1 on a 221-413, L2 and L3 on a 221-412 each. They stand in one row of pockets on the inner floor of the rear plate, from left to right (seen from the front) L1, N, L2, PE, L3, so each phase lies below the AC tabs of its module (pockets from X 37.5, 57.8, 89.2, 103.8 and 135.2 mm). The row ends at the inner face of the right wall. Each lever nut stands on the floor with its levers up and its wire entries towards the modules; it rests against the back wall and is kept there by a 1.5 mm stop below the wire entries. Ribs 6 mm high between the pockets locate it sideways and leave the levers free. Gravity, the snug fit and the wires keep it in place. The width of the 221-412 is taken as 13.1 mm and not yet confirmed by a measurement; if the lever nuts sit too tight or too loose, change `LeverNutClearance` or the widths.
 
 The entry chamfers pick their edges by point and cover three openings. After a change of `PsuCount`, the chamfer edges have to be picked again.
 
@@ -71,7 +79,7 @@ The entry chamfers pick their edges by point and cover three openings. After a c
 | `FrontHolder` | 162 623.96 mm³ |
 | `MiddleHolder` | 167 707.10 mm³ |
 | `BackHolder` | 208 314.17 mm³ |
-| `RearPlate` | 221 064.49 mm³ |
+| `RearPlate` | 221 986.63 mm³ |
 
 The three holders match the FreeCAD design `3xR48xx_Gehäuse.FCStd` the model was rebuilt from; it is no longer in the repository but remains in its Git history. The back holder is 0.42 mm³ smaller because the 0.1 mm edge fillets of the FreeCAD design are left out.
 
@@ -99,7 +107,7 @@ Every holder lies on its rear face (+Y), so the front panel recess, the module p
 | `FrontHolder.3mf` | about 1.9 h | about 83 g |
 | `MiddleHolder.3mf` | about 1.8 h | about 82 g |
 | `BackHolder.3mf` | about 2.1 h | about 95 g |
-| `RearPlate.3mf` | about 2.0 h | about 101 g |
+| `RearPlate.3mf` | about 2.1 h | about 102 g |
 
 The times and weights are slicer estimates with PLA Basic.
 
