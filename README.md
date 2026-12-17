@@ -56,10 +56,11 @@ The parts sit at their assembled positions, with the same gap of 94 mm (`HolderG
 | `RearPlateY` | derived | open face of the rear plate, one `HolderGap` behind the back holder: 387 mm |
 | `RearPlateDepth` | 35 mm | rear plate thickness (Y) |
 | `RearWallThickness` | 10 mm | closed back wall that carries the gland threads |
-| `GlandRowZ` / `GlandRowPitch` | 20 / 32 mm | height of the lower PG11 row and the distance to the upper row |
-| `MainsGlandTopDistance` | 25 mm | PG21 mains gland centre below the top of the rear plate |
+| `GlandTopDistance` / `GlandRowPitch` | 20 / 32 mm | upper PG11 row below the top of the rear plate, and the distance down to the lower row |
+| `GlandOffsetX` | 8 mm | shift of each PG11 column from the opening centre towards the module connector (+X) |
+| `MainsGlandBottomDistance` | 25 mm | PG21 mains gland centre above the bottom of the rear plate |
 
-The PG11 glands sit behind the module openings, `PsuCount` columns at `PsuPitch` in two rows; the PG21 gland sits centred above them. The threads are modelled Pg 11 and Pg 21 threads (DIN 40430) cut into the back wall, so the glands screw straight into the print without a lock nut. PG21 takes the H07RN-F 5G2.5 mains cable (about 15–17 mm outside diameter) with a gland of 13–18 mm clamping range; check the clamping range of the gland actually used. The layout leaves room for glands with SW 22 (PG11) and SW 33 (PG21).
+The module connector stands at the +X side of each opening with its two DC tabs at the top and the AC tabs at the bottom. The PG11 glands for the 25 mm² DC cables therefore sit in the upper half: `PsuCount` columns at `PsuPitch`, two rows, each column shifted `GlandOffsetX` towards its connector (X 33.6, 84.8 and 136.0 mm at Z 95.5 and 63.5 mm). A larger shift would put the third column's thread into the side wall. The PG21 mains gland sits centred at the bottom, next to the AC tabs (X 76.8, Z 25 mm). The threads are modelled Pg 11 and Pg 21 threads (DIN 40430) cut into the back wall, so the glands screw straight into the print without a lock nut. PG21 takes the H07RN-F 5G2.5 mains cable (about 15–17 mm outside diameter) with a gland of 13–18 mm clamping range; check the clamping range of the gland actually used. The PG11 glands clamp the 25 mm² DC cables of 6.7 mm outside diameter. The layout leaves room for glands with SW 22 (PG11) and SW 33 (PG21).
 
 The entry chamfers pick their edges by point and cover three openings. After a change of `PsuCount`, the chamfer edges have to be picked again.
 
