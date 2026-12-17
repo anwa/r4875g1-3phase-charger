@@ -94,6 +94,6 @@ Many thanks for publishing the original models and dimensional information.
 
 ## License
 
-The models and mechanical designs in this directory are licensed under the **MIT License**, as part of the main repository. See the repository's root `LICENSE` file for details.
+The models and mechanical designs in this repository are licensed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
 
-Third-party source material remains subject to its respective upstream license.
+Third-party source material remains subject to its respective upstream license: the `Source/huawei-r48xx/` submodule and the meshes exported from it (`Source/psu-case-*.stl`) are covered by the upstream MIT License.
