@@ -7,7 +7,7 @@ Mechanical mount for three Huawei R4875G1 rectifier modules used by the 3-phase 
 * **Front holder**: takes the front panel in a recess and has the grooves for the locking and release nubs of the module latch.
 * **Middle holder**: supports the module body halfway along its length.
 * **Back holder**: takes the end of the module body and the rear card-edge connector with its flange, screw holes and pin holes.
-* **Rear plate**: closes the wiring space behind the back holder. It has the outline and depth of the holders, one opening across all modules without the webs, and a closed 10 mm back wall with modelled threads for six PG11 cable glands and one M25x1.5 gland for the mains cable. Snap-in spring shelves at the bottom of its back wall hold the WAGO 221 lever nuts that distribute the mains supply.
+* **Rear plate**: closes the wiring space behind the back holder. It has the outline and depth of the holders, one opening across all modules without the webs, and a closed 10 mm back wall with modelled threads for six PG11 cable glands and one M25x1.5 gland for the mains cable. Tilted snap-in pockets at the bottom of its back wall hold the WAGO 221 lever nuts that distribute the mains supply.
 * **Fan adapters**: three 12 mm plates under the four parts, each carrying an ARCTIC S12038-8K fan (120 × 120 × 38 mm) below one of the gaps between the parts. They meet in the middle of the middle and the back holder (front 146.5 mm, middle 129 mm, back 146.5 mm long), so together they end flush with the front holder and the rear plate. Each is screwed into two parts. The fan sits 1 mm deep in a pocket in the underside. A conical air duct leads from the fan (Ø 116 mm) through the adapter and 6 mm up into the bottoms of the parts, where it ends on their faces at the width of the gap (94 mm), so the bottoms of the parts no longer stand as flat ledges over the fan.
 * **Sheet recess**: the tops of the four parts are lowered by the sheet thickness inside a 2 mm rim, so a perforated aluminium sheet of 149.6 × 418 mm lies flush in them.
 
@@ -65,16 +65,18 @@ The parts sit at their assembled positions, with the same gap of 94 mm (`HolderG
 | `RearWallThickness` | 10 mm | closed back wall that carries the gland threads |
 | `GlandTopDistance` / `GlandRowPitch` | `FrameTop + 15 mm` / 32 mm | upper PG11 row below the top of the rear plate (28 mm), and the distance down to the lower row; it follows the top frame so the glands stay level with the DC tabs |
 | `GlandEdgeDistance` | 23 mm | right PG11 column (seen from the front, +X) from the right edge of the rear plate |
-| `MainsGlandX` / `MainsGlandZ` | derived | M25x1.5 mains gland centre: halfway between the right and the middle DC gland columns (105 mm), and halfway between the lower DC gland threads and the top of the lever nuts (42.8 mm) |
-| `Pg11ThreadDiameter` | 18.6 mm | major diameter of the Pg 11 thread (DIN 40430), used to place the mains gland |
-| `LeverNutWidth5` / `LeverNutWidth3` / `LeverNutWidth2` | 30 / 18.8 / 13.1 mm | width of a WAGO 221-415, 221-413 and 221-412 (datasheets) |
-| `LeverNutDepth` / `LeverNutHeight` | 18.6 / 8.4 mm | lever nut length from wire entry to back, and height (datasheets) |
-| `LeverNutWidthFit` / `LeverNutHeightFit` | −0.2 / −0.4 mm | pocket size minus lever nut size: a press fit, tighter than the reference holder (−0.1 / −0.2 mm), which was loose in print |
-| `LeverNutPocketDepth` | 3.3 mm | depth of the pockets in the back wall that take the back end of the lever nuts |
-| `LeverNutShelfThickness` | 3 mm | thickness of the spring shelves the lever nuts lie on |
-| `LeverNutSpringGap` / `LeverNutSpringSlotDepth` | 3 / 4.8 mm | free space below the shelves, and the slot under them into the back wall that lengthens the spring |
-| `LeverNutBeadRadius` / `LeverNutBeadOffset` | 1.5 / 1 mm | snap bead at the shelf tip, and its centre's distance in front of the lever nut; a smaller distance holds tighter |
-| `LeverNutGap` | 3 mm | gap between neighbouring shelves |
+| `MainsGlandX` / `MainsGlandZ` | derived | M25x1.5 mains gland centre: halfway between the right and the middle DC gland columns (105 mm), and just above the lever nut holders (48.6 mm) |
+| `MainsThreadDiameter` / `MainsGlandGap` | 25 / 1.6 mm | major diameter of the mains gland thread, and its distance to the top of the lever nut holders |
+| `LeverNutPocket5` / `LeverNutPocket3` / `LeverNutPocket2` | 29.8 / 18.65 / 13.15 mm | pocket width for a WAGO 221-415, 221-413 and 221-412 |
+| `LeverNutWall` / `LeverNutWall3` | 1.2 / 1.25 mm | walls of the 221-412 and 221-415 pockets, and of the 221-413 pocket |
+| `LeverNutHolderLength` / `LeverNutHolderHeight` | 20.6 / 9.1 mm | holder length from the closed end to the wire entry, and height above the pocket floor |
+| `LeverNutPocketDepth` / `LeverNutPocketDepth5` | 7.7 / 7.9 mm | height of the straight pocket walls up to the lips, for the 221-412 and 221-413, and for the 221-415 |
+| `LeverNutLip` | 1 mm | how far the 45° lips reach over the lever nut on both sides and at the closed end |
+| `LeverNutStop` | 0.6 mm | step at the wire entry that keeps the lever nut from sliding out |
+| `LeverNutFrontChamfer` | 2 mm | chamfer on the outer front edge |
+| `LeverNutTilt` / `LeverNutTilt5` | 15 / 20° | angle to the back wall, for the 221-412 and 221-413, and for the 221-415 |
+| `LeverNutFloorOffset` | 0.1 mm | pocket floor above the wall at the closed end (221-412 and 221-413) |
+| `LeverNutFloorGap` / `LeverNutGroupGap` | 1 / 2 mm | gap below the holders, and between the three holders |
 | `InsertHoleDiameter` / `InsertHoleDepth` / `InsertFloor` | 5.4 / 9.5 / 1.5 mm | holes for the ruthex RX-M4x8.1 threaded inserts (ruthex: 5.6 mm, at least 9.1 mm deep; 5.4 mm is the drill used), and the material left below a blind hole |
 | `SheetThickness` / `SheetRim` | 2 / 2 mm | depth of the sheet recess in the tops, and the rim around it at the outer edges |
 | `SheetScrewEdge` | 7 mm | sheet screws from the long sheet edges |
@@ -88,11 +90,11 @@ The parts sit at their assembled positions, with the same gap of 94 mm (`HolderG
 | `AdapterCounterboreDepth` | derived | `AdapterThickness - (AdapterScrewLength - WasherThickness - ScrewEngagement)`: 4.85 mm, room for head (3.9 mm) and washer |
 | `AdapterSplitFront` / `AdapterSplitBack` | derived | joints between the adapters, in the middle of the middle and the back holder: 146.5 / 275.5 mm |
 | `FanFrontY` / `FanMiddleY` / `FanBackY` | derived | fan centres in the middle of the three gaps: 82 / 211 / 340 mm |
-| `LeverNutPocket5`, `LeverNutPocket3`, `LeverNutPocket2`, `LeverNutPocketHeight`, `LeverNutRowRight`, `LeverNutRowWidth`, `LeverNutRowLeft`, `LeverNutWallY`, `LeverNutBeadY`, `LeverNutShelfTop`, `LeverNutXL2`, `LeverNutXL3`, `LeverNutXN`, `LeverNutXPE` | derived | pocket sizes and the positions of the shelves, beads and pockets |
+| `LeverNutRowWidth`, `LeverNutRowLeft`, `LeverNutXL2L3`, `LeverNutXNPE`, `LeverNutWallY`, `LeverNutY`, `LeverNutZ`, `LeverNutZ5`, `LeverNutTop`, `LeverNutTop5`, `LeverNutBaseDepth` | derived | positions of the lever nut holders |
 
-The module connector stands at the +X side of each opening with its two DC tabs at the top and the AC tabs at the bottom. The PG11 glands for the 25 mm² DC cables therefore sit in the upper half, so the stiff cables leave the connectors as straight as possible: `PsuCount` columns at the module pitch `PsuPitch`, the right one `GlandEdgeDistance` from the right edge (seen from the front), in two rows (X 130.6, 79.4 and 28.2 mm at Z 101.5 and 69.5 mm). The columns are deliberately not symmetric to the plate. The M25x1.5 mains gland sits between the right and the middle DC gland columns, halfway between the lower DC glands and the lever nuts (X 105, Z 42.8 mm). The threads are modelled Pg 11 threads (DIN 40430) and a modelled M25x1.5 thread (ISO 965 class 8H, the widest class, as play for printing) cut into the back wall, so the glands screw straight into the print without a lock nut. The M25 gland takes the H07RN-F 5G2.5 mains cable (about 15–17 mm outside diameter); check that its clamping range covers the cable. The PG11 glands clamp the 25 mm² DC cables of 6.7 mm outside diameter. The layout leaves room for glands with SW 22 (PG11) and up to SW 33 (M25).
+The module connector stands at the +X side of each opening with its two DC tabs at the top and the AC tabs at the bottom. The PG11 glands for the 25 mm² DC cables therefore sit in the upper half, so the stiff cables leave the connectors as straight as possible: `PsuCount` columns at the module pitch `PsuPitch`, the right one `GlandEdgeDistance` from the right edge (seen from the front), in two rows (X 130.6, 79.4 and 28.2 mm at Z 101.5 and 69.5 mm). The columns are deliberately not symmetric to the plate. The M25x1.5 mains gland sits between the right and the middle DC gland columns, just above the lever nut holders (X 105, Z 48.6 mm). The threads are modelled Pg 11 threads (DIN 40430) and a modelled M25x1.5 thread (ISO 965 class 8H, the widest class, as play for printing) cut into the back wall, so the glands screw straight into the print without a lock nut. The M25 gland takes the H07RN-F 5G2.5 mains cable (about 15–17 mm outside diameter); check that its clamping range covers the cable. The PG11 glands clamp the 25 mm² DC cables of 6.7 mm outside diameter. The layout leaves room for glands with SW 22 (PG11) and up to SW 33 (M25).
 
-The mains supply is distributed on WAGO 221 lever nuts: L1 on a 221-413, L2 and L3 on a 221-412 each, N and PE on a 221-415 each (sizes from the WAGO datasheets). They sit in one row at the bottom of the back wall, centred in the rear plate, from left to right (seen from the front) L1, L2, L3, N, PE (from X 18.8, 40.4, 56.3, 72.2 and 105 mm, on shelves at Z 17 mm), each with its levers up and its wire entries towards the modules. The holding principle is taken from the user's reference holder `Wagoklemme_221_Halter_v8`: each lever nut lies on its own 3 mm spring shelf that sticks out of the back wall, its back end in a 3.3 mm pocket in the wall, and a 1.5 mm round bead at the shelf tip snaps over its front end. A gap below each shelf and a slot under it into the back wall let the shelf flex; 3 mm gaps between the shelves let each flex on its own. The pockets are 0.2 mm narrower and 0.4 mm lower than the lever nuts, and the bead sits 0.2 mm closer to them than in the reference holder, whose fit was loose in print. If they sit too tight or too loose, change `LeverNutWidthFit`, `LeverNutHeightFit` or `LeverNutBeadOffset`.
+The mains supply is distributed on WAGO 221 lever nuts: L1 on a 221-413, L2 and L3 on a 221-412 each, N and PE on a 221-415 each. They sit in one row at the bottom of the back wall, centred in the rear plate, from left to right (seen from the front) L1, L2, L3, N, PE, in three holders that start at X 17.7 (L1), 40.8 (L2, L3) and 72.7 mm (N, PE) and reach from Z 12 to 34.5 mm. The holders reproduce three sample holders supplied by the user (`3 alone`, `2-2x horizontal`, `5-2x horizontal`) with all their dimensions; only the screw holes are left out, because the holders are one piece with the back wall. Each lever nut lies in a pocket tilted 15° (221-412, 221-413) or 20° (221-415) to the wall, with its wire entries up and away from the wall and its levers towards the modules. 45° lips on both sides and at the closed end reach 1 mm over it, and a 0.6 mm step at the wire entry keeps it from sliding out. The pocket floor is solid down to the wall, so pressing on a lever nut bends nothing. Up to v0.7.2 the lever nuts lay on spring shelves; these broke when they were pressed down to release a lever nut.
 
 ### Fans, Adapters and Sheet
 
@@ -130,7 +132,7 @@ The adapter screws lie beside the fans, so they stay reachable with the fans mou
 | `FrontHolder` | 226 684.33 mm³ |
 | `MiddleHolder` | 230 491.75 mm³ |
 | `BackHolder` | 271 098.82 mm³ |
-| `RearPlate` | 287 677.53 mm³ |
+| `RearPlate` | 297 142.88 mm³ |
 | `FanAdapterFront` | 150 090.82 mm³ |
 | `FanAdapterMiddle` | 117 834.82 mm³ |
 | `FanAdapterBack` | 150 090.82 mm³ |
@@ -155,16 +157,16 @@ The openings are 41.2 × 105.5 mm. The upstream model uses 41.4 × 105.8 mm for 
 
 Each part has its own Bambu Studio project in `export/`: laid on its print face, centred on the plate, with the Bambu Lab P1S 0.4 nozzle printer, the 0.20mm Standard process and Bambu PLA Basic. Bambu Studio opens them as projects, settings included; change the filament or the plate type there as needed.
 
-The projects print with 3 walls instead of the profile's 2, for the gland threads, the lever nut shelves and the thin frames. Every threaded insert hole sits in a cylindrical modifier `InsertReinforcement<n>` (Ø 12 mm, 2 mm past both ends of the hole) with 100 % infill and 4 walls, so the inserts are pressed into solid plastic instead of the 15 % infill: 5 in the front holder and the rear plate, 7 in the middle and the back holder, 4 in each fan adapter. They are listed below the part in Bambu Studio's object list and can be changed or removed there.
+The projects print with 3 walls instead of the profile's 2, for the gland threads, the lever nut holders and the thin frames. Every threaded insert hole sits in a cylindrical modifier `InsertReinforcement<n>` (Ø 12 mm, 2 mm past both ends of the hole) with 100 % infill and 4 walls, so the inserts are pressed into solid plastic instead of the 15 % infill: 5 in the front holder and the rear plate, 7 in the middle and the back holder, 4 in each fan adapter. They are listed below the part in Bambu Studio's object list and can be changed or removed there.
 
-Every holder lies on its rear face (+Y), so the front panel recess, the module pocket and the connector flange recess open upwards. The rear plate lies on the outer face of its back wall, so its cavity opens upwards, the gland threads stand vertical and the lever nut shelves stand upright, as the reference holder prints its spring walls. The insert holes of the holders and the rear plate run horizontally in this position. The fan adapters lie on their top face (the side towards the parts), so the counterbores, the fan pocket and the fan insert holes open upwards and the air duct widens upwards. All seven slice without support and without warnings.
+Every holder lies on its rear face (+Y), so the front panel recess, the module pocket and the connector flange recess open upwards. The rear plate lies on the outer face of its back wall, so its cavity opens upwards, the gland threads stand vertical and the lever nut pockets open upwards, tilted by 15° and 20°. The insert holes of the holders and the rear plate run horizontally in this position. The fan adapters lie on their top face (the side towards the parts), so the counterbores, the fan pocket and the fan insert holes open upwards and the air duct widens upwards. All seven slice without support and without warnings.
 
 | Project | Print time | Filament |
 |---|---|---|
 | `FrontHolder.3mf` | about 2.7 h | about 126 g |
 | `MiddleHolder.3mf` | about 2.8 h | about 128 g |
 | `BackHolder.3mf` | about 3.1 h | about 141 g |
-| `RearPlate.3mf` | about 3.1 h | about 149 g |
+| `RearPlate.3mf` | about 3.2 h | about 147 g |
 | `FanAdapterFront.3mf` | about 1.7 h | about 74 g |
 | `FanAdapterMiddle.3mf` | about 1.5 h | about 63 g |
 | `FanAdapterBack.3mf` | about 1.7 h | about 74 g |
