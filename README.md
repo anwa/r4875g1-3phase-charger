@@ -173,6 +173,24 @@ Every holder lies on its rear face (+Y), so the front panel recess, the module p
 
 The times and weights are slicer estimates with PETG HF. Up to v0.8.1 the projects were set up for Bambu PLA Basic on the Cool Plate.
 
+### Installing the Threaded Inserts
+
+Set the soldering iron to about 255 °C for PETG HF. This follows the common rule of 10 to 15 °C above the print temperature ([Prusa](https://www.prusa3d.com/product/heat-set-inserts-m4-standard-50-pcs/), [3DJake](https://www.3djake.ch/de-CH/ruthex)) with the 245 °C of the print projects; it is not a value ruthex gives for PETG. Try one or two inserts in a test piece first, because the display of many irons is off by some degrees:
+
+| What happens | Temperature |
+|---|---|
+| the insert sinks by itself, the plastic runs or pulls strings | 10 to 15 °C lower |
+| the insert slides in slowly under light pressure | right |
+| the insert needs noticeable force | 5 to 10 °C higher, up to about 270 °C |
+
+1. Use an installation tip that fits into the insert; a normal soldering tip can jam in it.
+2. Set the insert straight on the hole and wait 2 to 3 seconds until it is warm, then let it sink in with little more than the weight of the iron.
+3. Stop about 0.5 mm before it is flush and pull the iron out straight.
+4. Press the insert flush at once with a flat piece of metal and hold it for 5 to 10 seconds.
+5. Let the part cool down completely before driving a screw.
+
+The solid plastic around the holes (100 % infill) draws off more heat than normal infill, so the insert may need a little longer: wait rather than press harder. Wipe the tip now and then, since PETG sticks to it, and ventilate the room.
+
 ### Rebuilding the print projects
 
 1. In SolidCraft, export each body as binary STL to `build/<Part>.stl` with `lay_on_print_faces: true` (`file.export_stl`). The print faces are not kept in the saved design, so mark them first with `body.print_face` on the rear face, in the left frame: `FrontHolder` at (2.5, `FrontHolderDepth`, `HolderHeight` / 2), `MiddleHolder` at (2.5, `MiddleHolderY + MiddleHolderDepth`, `HolderHeight` / 2), `BackHolder` at (2.5, `BackHolderY + BackHolderDepth`, `HolderHeight` / 2), `RearPlate` on the outer face of its back wall at (2.5, `RearPlateY + RearPlateDepth`, `HolderHeight` / 2); with the defaults these are Y = 35, 164, 293 and 422 mm at Z = 64.75 mm. The fan adapters lie on their top face: `FanAdapterFront` at (2, 2, 0), `FanAdapterMiddle` at (2, `AdapterSplitFront` + 2, 0), `FanAdapterBack` at (2, `AdapterSplitBack` + 2, 0). The point goes in the field `point`; a call without it clears the print face. Export `RearPlate` with `quality: "fine"` for the threads.
