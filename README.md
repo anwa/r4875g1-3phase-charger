@@ -1,6 +1,6 @@
 # R4875G1 Triple Rectifier Mount
 
-![The assembled mount from the front: front, middle and back holder, the rear plate with the gland threads and the WAGO shelves, and the fan adapters below](docs/images/assembly-front.png)
+![The assembled mount from the front: front, middle and back holder, the rear plate with the gland threads and the WAGO holders, and the fan adapters below](docs/images/assembly-front.png)
 
 Mechanical mount for three Huawei R4875G1 rectifier modules used by the 3-phase charger project. The modules stand side by side and are held by three frames, a rear plate carries the cable glands, three fan adapters close the bottom and a perforated aluminium sheet covers the top:
 
