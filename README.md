@@ -155,7 +155,7 @@ The openings are 41.2 × 105.5 mm. The upstream model uses 41.4 × 105.8 mm for 
 
 ## Printing
 
-Each part has its own Bambu Studio project in `export/`: laid on its print face, centred on the plate, with the Bambu Lab P1S 0.4 nozzle printer, the 0.20mm Standard process and Bambu PLA Basic. Bambu Studio opens them as projects, settings included; change the filament or the plate type there as needed.
+Each part has its own Bambu Studio project in `export/`: laid on its print face, centred on the plate, with the Bambu Lab P1S 0.4 nozzle printer, the 0.20mm Standard process, Bambu PETG HF and the textured PEI plate. Bambu Studio opens them as projects, settings included; change the filament or the plate type there as needed.
 
 The projects print with 3 walls instead of the profile's 2, for the gland threads, the lever nut holders and the thin frames. Every threaded insert hole sits in a cylindrical modifier `InsertReinforcement<n>` (Ø 12 mm, 2 mm past both ends of the hole) with 100 % infill and 4 walls, so the inserts are pressed into solid plastic instead of the 15 % infill: 5 in the front holder and the rear plate, 7 in the middle and the back holder, 4 in each fan adapter. They are listed below the part in Bambu Studio's object list and can be changed or removed there.
 
@@ -163,15 +163,15 @@ Every holder lies on its rear face (+Y), so the front panel recess, the module p
 
 | Project | Print time | Filament |
 |---|---|---|
-| `FrontHolder.3mf` | about 2.7 h | about 126 g |
-| `MiddleHolder.3mf` | about 2.8 h | about 128 g |
-| `BackHolder.3mf` | about 3.1 h | about 141 g |
-| `RearPlate.3mf` | about 3.2 h | about 146 g |
-| `FanAdapterFront.3mf` | about 1.7 h | about 74 g |
-| `FanAdapterMiddle.3mf` | about 1.5 h | about 63 g |
-| `FanAdapterBack.3mf` | about 1.7 h | about 74 g |
+| `FrontHolder.3mf` | about 2.7 h | about 124 g |
+| `MiddleHolder.3mf` | about 2.8 h | about 126 g |
+| `BackHolder.3mf` | about 3.1 h | about 139 g |
+| `RearPlate.3mf` | about 3.2 h | about 144 g |
+| `FanAdapterFront.3mf` | about 1.7 h | about 73 g |
+| `FanAdapterMiddle.3mf` | about 1.5 h | about 62 g |
+| `FanAdapterBack.3mf` | about 1.7 h | about 73 g |
 
-The times and weights are slicer estimates with PLA Basic.
+The times and weights are slicer estimates with PETG HF. Up to v0.8.1 the projects were set up for Bambu PLA Basic on the Cool Plate.
 
 ### Rebuilding the print projects
 

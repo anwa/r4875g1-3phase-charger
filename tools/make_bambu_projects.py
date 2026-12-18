@@ -3,8 +3,9 @@
 Input: binary STLs in `build/`, exported from the design laid on their print
 faces (`file.export` with `lay_on_print_faces: true`).
 Output: `export/<Part>.3mf`, written by the Bambu Studio command line with the
-P1S 0.4 nozzle printer, the 0.20 mm Standard process and Bambu PLA Basic, so
-Bambu Studio opens them as projects and keeps the print settings.
+P1S 0.4 nozzle printer, the 0.20 mm Standard process, Bambu PETG HF and the
+textured PEI plate, so Bambu Studio opens them as projects and keeps the print
+settings.
 
 Each part is moved so its footprint is centred on the 256 x 256 mm bed; Bambu
 Studio's own arrange step would turn it.
@@ -52,7 +53,8 @@ STUDIO = Path(os.environ.get("BAMBU_STUDIO", r"C:\Program Files\Bambu Studio"))
 PROFILES = STUDIO / "resources" / "profiles" / "BBL"
 MACHINE = PROFILES / "machine" / "Bambu Lab P1S 0.4 nozzle.json"
 PROCESS = PROFILES / "process" / "0.20mm Standard @BBL X1C.json"
-FILAMENT = PROFILES / "filament" / "Bambu PLA Basic @BBL P1S 0.4 nozzle.json"
+FILAMENT = PROFILES / "filament" / "Bambu PETG HF @BBL P1S 0.4 nozzle.json"
+BED_TYPE = "Textured PEI Plate"
 
 
 def flatten_profile(path: Path, dst: Path, overrides: dict | None = None) -> Path:
@@ -323,6 +325,7 @@ def main() -> int:
                 "--orient", "0",
                 "--load-settings", f"{machine};{process}",
                 "--load-filaments", str(filament),
+                "--curr-bed-type", BED_TYPE,
                 "--export-3mf", str(out),
                 str(stl),
             ],
